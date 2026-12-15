@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AMBIENT_TRACKS,
+  BOLLYWOOD_90S,
   BOLLYWOOD_MASHUPS,
   POND_TRACKS,
   pondAudio,
 } from '../audio/pondAudio';
 
 const MOODS = ['All', 'Mashup', 'Romantic', 'Lofi', 'Arijit', 'Acoustic', 'Party'];
-const VIBES = ['Rainy Romantic', 'Midnight Lofi', 'Long Drive', 'Party Mix', 'Acoustic Chill'];
+const MOODS_90S = ['All', '90s Mashup', 'Kumar Sanu', 'Alka & Udit', '90s Romantic'];
+const VIBES = ['Rainy Romantic', 'Golden 90s Era', 'Midnight Lofi', 'Long Drive', 'Party Mix', 'Acoustic Chill'];
 
 export default function MusicModal({
   activeSection,
@@ -28,6 +30,8 @@ export default function MusicModal({
   const [query, setQuery] = useState('');
   const [mashupFilterText, setMashupFilterText] = useState('');
   const [moodFilter, setMoodFilter] = useState('All');
+  const [ninetiesFilterText, setNinetiesFilterText] = useState('');
+  const [ninetiesMoodFilter, setNinetiesMoodFilter] = useState('All');
   const [audioState, setAudioState] = useState(() => pondAudio.getState());
   const [expandedPlaylistId, setExpandedPlaylistId] = useState(null);
   const [newName, setNewName] = useState('');
@@ -172,7 +176,7 @@ export default function MusicModal({
           <input
             type="text"
             className="murk-search-input"
-            placeholder="Search Arijit, Ek Villain, KK, Atif, Lofi..."
+            placeholder="Search Arijit, Kumar Sanu, Udit Narayan, Ek Villain, 90s..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -185,19 +189,19 @@ export default function MusicModal({
     );
   }
 
-  // Filter mashups & Bollywood songs by mood + quick text search
-  const moodFiltered =
-    moodFilter === 'All'
-      ? BOLLYWOOD_MASHUPS
-      : BOLLYWOOD_MASHUPS.filter((t) => t.mood === moodFilter);
-  const mf = mashupFilterText.trim().toLowerCase();
-  const visibleMashups = mf
-    ? moodFiltered.filter(
-        (t) =>
-          t.title.toLowerCase().includes(mf) ||
-          (t.subtitle || '').toLowerCase().includes(mf)
-      )
-    : moodFiltered;
+  const filterTracks = (tracks, activeMood, filterText) => {
+    const byMood = activeMood === 'All' ? tracks : tracks.filter((t) => t.mood === activeMood);
+    const needle = filterText.trim().toLowerCase();
+    if (!needle) return byMood;
+    return byMood.filter(
+      (t) =>
+        t.title.toLowerCase().includes(needle) ||
+        (t.subtitle || '').toLowerCase().includes(needle)
+    );
+  };
+
+  const visibleMashups = filterTracks(BOLLYWOOD_MASHUPS, moodFilter, mashupFilterText);
+  const visible90s = filterTracks(BOLLYWOOD_90S, ninetiesMoodFilter, ninetiesFilterText);
 
   const likedTracks = allTracks.filter((t) => likedIds.includes(t.id));
 
@@ -212,10 +216,15 @@ export default function MusicModal({
         <div className="murk-modal-header">
           <div>
             <h2 className="murk-modal-title">
-              {activeSection === 'create' ? 'create playlist' : activeSection}
+              {activeSection === 'create'
+                ? 'create playlist'
+                : activeSection === '90s'
+                  ? "90s bollywood"
+                  : activeSection}
             </h2>
             <p className="music-modal-sub">
               {activeSection === 'mashups' && 'Curated non-stop Bollywood mashups ready to stream in the pond.'}
+              {activeSection === '90s' && 'Golden 90s Bollywood classics & nostalgic 90s DJ mashups.'}
               {activeSection === 'playlists' && 'Play curated mixes or open and customize your own playlists.'}
               {activeSection === 'create' && 'Pick a name, choose your mood, and bundle your favorite mashups.'}
               {activeSection === 'library' && 'Your liked mashups, uploaded MP3s, and nature soundscapes.'}
@@ -260,6 +269,42 @@ export default function MusicModal({
             </div>
             <div className="music-track-list">
               {visibleMashups.map((t) => renderTrackRow(t, visibleMashups, `${moodFilter} Mix`))}
+            </div>
+          </>
+        )}
+
+        {/* 1B. OLD 90S BOLLYWOOD SONGS & MASHUPS */}
+        {activeSection === '90s' && (
+          <>
+            <input
+              type="text"
+              className="murk-search-input"
+              placeholder={`Filter ${BOLLYWOOD_90S.length} 90s Bollywood songs & mashups (Kumar Sanu, Alka, Udit, DDLJ, 90s Mashup)...`}
+              value={ninetiesFilterText}
+              onChange={(e) => setNinetiesFilterText(e.target.value)}
+            />
+            <div className="music-pill-bar">
+              {MOODS_90S.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`music-filter-pill ${ninetiesMoodFilter === m ? 'is-active' : ''}`}
+                  onClick={() => setNinetiesMoodFilter(m)}
+                >
+                  {m}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="music-primary-btn"
+                style={{ marginLeft: 'auto' }}
+                onClick={() => pondAudio.setQueue(visible90s, 0, `90s ${ninetiesMoodFilter}`, true)}
+              >
+                ▶ Play All ({visible90s.length})
+              </button>
+            </div>
+            <div className="music-track-list">
+              {visible90s.map((t) => renderTrackRow(t, visible90s, `90s ${ninetiesMoodFilter}`))}
             </div>
           </>
         )}
@@ -396,7 +441,7 @@ export default function MusicModal({
                 Choose tracks ({selectedIds.length} selected)
               </div>
               <div className="music-checklist">
-                {[...customTracks, ...BOLLYWOOD_MASHUPS, ...AMBIENT_TRACKS].map((t) => {
+                {[...customTracks, ...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S, ...AMBIENT_TRACKS].map((t) => {
                   const checked = selectedIds.includes(t.id);
                   return (
                     <label key={t.id} className={`music-check-item ${checked ? 'is-checked' : ''}`}>

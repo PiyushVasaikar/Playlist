@@ -1,8 +1,9 @@
-// Audio engine for PLAYLIST: streams 120+ Bollywood songs & mashups, custom local MP3s,
-// playlist queues, and procedural Web Audio nature soundscapes + pond SFX.
+// Audio engine for PLAYLIST: streams 180+ Bollywood songs & mashups (including 90s classics),
+// custom local MP3s, playlist queues, and procedural Web Audio nature soundscapes + pond SFX.
 import { BOLLYWOOD_MASHUPS } from './bollywoodCatalog';
+import { BOLLYWOOD_90S } from './bollywood90sCatalog';
 
-export { BOLLYWOOD_MASHUPS };
+export { BOLLYWOOD_MASHUPS, BOLLYWOOD_90S };
 
 export const AMBIENT_TRACKS = [
   {
@@ -31,7 +32,7 @@ export const AMBIENT_TRACKS = [
   },
 ];
 
-export const POND_TRACKS = [...BOLLYWOOD_MASHUPS, ...AMBIENT_TRACKS];
+export const POND_TRACKS = [...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S, ...AMBIENT_TRACKS];
 
 export const DEFAULT_PLAYLISTS = [
   {
@@ -46,6 +47,13 @@ export const DEFAULT_PLAYLISTS = [
       'love-mashup-2016-dj-kiran-kamath',
       'light-rain',
     ],
+    builtin: true,
+  },
+  {
+    id: '90s-classics',
+    name: '90s Classics & Mashups',
+    vibe: 'Golden 90s Era',
+    trackIds: BOLLYWOOD_90S.slice(0, 18).map((t) => t.id),
     builtin: true,
   },
   {
@@ -65,8 +73,8 @@ export const DEFAULT_PLAYLISTS = [
   {
     id: 'all-mashups',
     name: 'All Bollywood Songs & Mashups',
-    vibe: '124 Tracks Rotation',
-    trackIds: BOLLYWOOD_MASHUPS.map((t) => t.id),
+    vibe: '182 Tracks Rotation',
+    trackIds: [...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S].map((t) => t.id),
     builtin: true,
   },
 ];

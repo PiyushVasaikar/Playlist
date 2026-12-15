@@ -17,7 +17,7 @@ An interactive jade-pond Bollywood music & mashup web experience built with Reac
 
 ## Features
 
-- **124 Bollywood Songs & Mashups** (`src/audio/bollywoodCatalog.js`, `src/audio/pondAudio.js`): Stream *Ek Villain Mashup*, *Arijit Singh Mashup*, *Aashiqui 2 Mashup*, *Hasi Ban Gaye Mashup*, *KK × Emraan Hashmi Lofi*, *Atif Aslam Romantic Mashup*, *Apna Bana Le*, *Rait Zara Si*, *Jehda Nasha*, and 115+ more Bollywood hits & mashups, filterable by mood (`Mashup`, `Romantic`, `Lofi`, `Arijit`, `Acoustic`, `Party`) and instant text search.
+- **182 Bollywood Songs, Mashups & 90s Classics** (`src/audio/bollywoodCatalog.js`, `src/audio/bollywood90sCatalog.js`, `src/audio/pondAudio.js`): Stream 124 Bollywood hits & mashups (*Ek Villain Mashup*, *Arijit Singh Mashup*, *Aashiqui 2 Mashup*, *Hasi Ban Gaye Mashup*, *KK × Emraan Hashmi Lofi*, *Apna Bana Le*, etc.) plus a dedicated **`90s`** section with **58 old 90s Bollywood classics & 90s DJ mashups** (Kumar Sanu, Alka Yagnik, Udit Narayan, *DDLJ*, *Kuch Kuch Hota Hai*, *Dil To Pagal Hai*, and 90s non-stop mixes), filterable by mood and instant text search.
 - **Create & Manage Custom Playlists** (`src/components/MusicModal.jsx`, `src/App.jsx`): Build custom playlists under **`create`**, pick a vibe/mood, check tracks to include, save locally in `localStorage`, add/remove tracks with `+`, and queue entire playlists into **Pond radio**.
 - **My Library & Local MP3 Upload** (`library`): Like mashups (`♥`), upload your own `.mp3` / `.m4a` / `.wav` songs (`♫`), or switch to ambient pond soundscapes (`Light rain`, `Morning frogs`, `Reed wind`, `Deep murk`).
 - **WebGL Shallow-Water Physics & Caustics** (`src/pond/webglWater.js`): 2D wave-equation ripple heightfield with slow-motion propagation, sunlight specular flashing, chromatic refraction, and drifting cellular caustics.
@@ -32,7 +32,7 @@ An interactive jade-pond Bollywood music & mashup web experience built with Reac
 | **Double-click** | Makes all 5 koi fish leap above the surface with splashes and droplets |
 | **`Del` / `Backspace`** | Pops all floating surface bubbles |
 | **Pond radio (`▶` / `<` `>` / `♫`)** | Plays the active playlist, skips tracks, loops, or uploads local MP3s |
-| **Top Nav (`mashups`, `playlists`, `create`, `library`)** | Browse mashups, play or create playlists, upload tracks, and search |
+| **Top Nav (`mashups`, `90s`, `playlists`, `create`, `library`)** | Browse mashups & 90s classics, play or create playlists, upload tracks, and search |
 
 ## Run Locally
 
@@ -69,7 +69,10 @@ Playlist/
 │   ├── preview-mashups.png
 │   └── preview-leap.png
 ├── src/
-│   ├── audio/pondAudio.js
+│   ├── audio/
+│   │   ├── bollywood90sCatalog.js
+│   │   ├── bollywoodCatalog.js
+│   │   └── pondAudio.js
 │   ├── components/
 │   │   ├── MusicModal.jsx
 │   │   └── PondRadio.jsx

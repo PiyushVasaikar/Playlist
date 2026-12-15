@@ -4,7 +4,7 @@ import PondRadio from './components/PondRadio';
 import MusicModal from './components/MusicModal';
 import { DEFAULT_PLAYLISTS } from './audio/pondAudio';
 
-const NAV_ITEMS = ['home', 'mashups', 'playlists', 'create', 'library', 'about', 'contact'];
+const NAV_ITEMS = ['home', 'mashups', '90s', 'playlists', 'create', 'library', 'about', 'contact'];
 const STORAGE_PLAYLISTS_KEY = 'playlist_pond_playlists_v1';
 const STORAGE_LIKED_KEY = 'playlist_pond_liked_v1';
 
@@ -21,7 +21,15 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_PLAYLISTS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const builtinById = new Map(DEFAULT_PLAYLISTS.map((pl) => [pl.id, pl]));
+          const updated = parsed.map((pl) =>
+            pl.builtin && builtinById.has(pl.id) ? builtinById.get(pl.id) : pl
+          );
+          const existingIds = new Set(updated.map((pl) => pl.id));
+          const missingBuiltins = DEFAULT_PLAYLISTS.filter((pl) => !existingIds.has(pl.id));
+          return [...updated, ...missingBuiltins];
+        }
       }
     } catch {
       // Fallback to default playlists
