@@ -17,7 +17,9 @@ An interactive jade-pond Bollywood music & mashup web experience built with Reac
 
 ## Features
 
-- **182 Bollywood Songs, Mashups & 90s Classics** (`src/audio/bollywoodCatalog.js`, `src/audio/bollywood90sCatalog.js`, `src/audio/pondAudio.js`): Stream 124 Bollywood hits & mashups (*Ek Villain Mashup*, *Arijit Singh Mashup*, *Aashiqui 2 Mashup*, *Hasi Ban Gaye Mashup*, *KK × Emraan Hashmi Lofi*, *Apna Bana Le*, etc.) plus a dedicated **`90s`** section with **58 old 90s Bollywood classics & 90s DJ mashups** (Kumar Sanu, Alka Yagnik, Udit Narayan, *DDLJ*, *Kuch Kuch Hota Hai*, *Dil To Pagal Hai*, and 90s non-stop mixes), filterable by mood and instant text search.
+- **Curated Bollywood Mashups, Latest Hits & Shreya Ghoshal (`mashups`)** (`src/audio/bollywoodCatalog.js`): **89** Hindi tracks & mashups including *Dhurandhar*, *Saiyaara*, *Stree 2*, *Bhool Bhulaiyaa 3*, *Animal*, *Jawan*, *Pathaan*, *Shreya Ghoshal* medleys & hits (*Om Shanti Om Medley*, *Saiyaara Reprise*, *Sun Raha Hai*, *Barso Re*), *Ek Villain Mashup*, *Arijit Singh*, and late-night Lofi mixes.
+- **OG 90s · SRK, Salman Khan & Akshay Kumar (`90s`)** (`src/audio/bollywood90sCatalog.js`): **60** iconic OG hits and 90s mashups featuring Shah Rukh Khan (*DDLJ*, *Dil To Pagal Hai*, *Kuch Kuch Hota Hai*, *Kal Ho Naa Ho*), Salman Khan (*Maine Pyar Kiya*, *Hum Aapke Hain Koun*, *Dabangg*, *Bajrangi Bhaijaan*), and Akshay Kumar (*Mohra*, *Dhadkan*, *Bhool Bhulaiyaa*, *Namastey London*).
+- **Dedicated Marathi Songs & Mashups (`marathi`)** (`src/audio/marathiCatalog.js`): **33** Marathi hits and DJ mashups featuring **Sanju Rathod** (*Gulabi Sadi*, *Kaali Bindi*, *Sundari*, *Lal Lal Colour Chi Bangadi*), *Yeda Yung Mashup 2025*, *Marathi Love Mashups*, *Chandra*, *Ved Tujha*, and *Zingaat*.
 - **Create & Manage Custom Playlists** (`src/components/MusicModal.jsx`, `src/App.jsx`): Build custom playlists under **`create`**, pick a vibe/mood, check tracks to include, save locally in `localStorage`, add/remove tracks with `+`, and queue entire playlists into **Pond radio**.
 - **My Library & Local MP3 Upload** (`library`): Like mashups (`♥`), upload your own `.mp3` / `.m4a` / `.wav` songs (`♫`), or switch to ambient pond soundscapes (`Light rain`, `Morning frogs`, `Reed wind`, `Deep murk`).
 - **WebGL Shallow-Water Physics & Caustics** (`src/pond/webglWater.js`): 2D wave-equation ripple heightfield with slow-motion propagation, sunlight specular flashing, chromatic refraction, and drifting cellular caustics.
@@ -32,7 +34,7 @@ An interactive jade-pond Bollywood music & mashup web experience built with Reac
 | **Double-click** | Makes all 5 koi fish leap above the surface with splashes and droplets |
 | **`Del` / `Backspace`** | Pops all floating surface bubbles |
 | **Pond radio (`▶` / `<` `>` / `♫`)** | Plays the active playlist, skips tracks, loops, or uploads local MP3s |
-| **Top Nav (`mashups`, `90s`, `playlists`, `create`, `library`)** | Browse mashups & 90s classics, play or create playlists, upload tracks, and search |
+| **Top Nav (`mashups`, `90s`, `marathi`, `playlists`, `create`, `library`)** | Browse Bollywood mashups & latest hits, 90s Khans/Akshay OG classics, Marathi/Sanju Rathod mixes, and playlists |
 
 ## Run Locally
 
@@ -72,6 +74,7 @@ Playlist/
 │   ├── audio/
 │   │   ├── bollywood90sCatalog.js
 │   │   ├── bollywoodCatalog.js
+│   │   ├── marathiCatalog.js
 │   │   └── pondAudio.js
 │   ├── components/
 │   │   ├── MusicModal.jsx

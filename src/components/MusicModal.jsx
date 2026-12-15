@@ -3,13 +3,15 @@ import {
   AMBIENT_TRACKS,
   BOLLYWOOD_90S,
   BOLLYWOOD_MASHUPS,
+  MARATHI_TRACKS,
   POND_TRACKS,
   pondAudio,
 } from '../audio/pondAudio';
 
-const MOODS = ['All', 'Mashup', 'Romantic', 'Lofi', 'Arijit', 'Acoustic', 'Party'];
-const MOODS_90S = ['All', '90s Mashup', 'Kumar Sanu', 'Alka & Udit', '90s Romantic'];
-const VIBES = ['Rainy Romantic', 'Golden 90s Era', 'Midnight Lofi', 'Long Drive', 'Party Mix', 'Acoustic Chill'];
+const MOODS = ['All', 'Latest', 'Mashup', 'Shreya Ghoshal', 'Arijit', 'Lofi', 'OG Hits'];
+const MOODS_90S = ['All', '90s Mashup', 'Shah Rukh Khan', 'Salman Khan', 'Akshay Kumar'];
+const MOODS_MARATHI = ['All', 'Sanju Rathod', 'Marathi Mashup', 'Marathi Hits'];
+const VIBES = ['Latest Mix', 'Shreya Special', 'OG 90s Khans', 'Marathi Vibes', 'Midnight Lofi', 'Rainy Romantic'];
 
 export default function MusicModal({
   activeSection,
@@ -32,11 +34,13 @@ export default function MusicModal({
   const [moodFilter, setMoodFilter] = useState('All');
   const [ninetiesFilterText, setNinetiesFilterText] = useState('');
   const [ninetiesMoodFilter, setNinetiesMoodFilter] = useState('All');
+  const [marathiFilterText, setMarathiFilterText] = useState('');
+  const [marathiMoodFilter, setMarathiMoodFilter] = useState('All');
   const [audioState, setAudioState] = useState(() => pondAudio.getState());
   const [expandedPlaylistId, setExpandedPlaylistId] = useState(null);
   const [newName, setNewName] = useState('');
   const [newVibe, setNewVibe] = useState(VIBES[0]);
-  const [selectedIds, setSelectedIds] = useState(['ek-villain-mashup', 'arijit-singh-mashup']);
+  const [selectedIds, setSelectedIds] = useState(['ek-villain-mashup', 'bolly-arijit-singh-mashup']);
   const [addingTrackId, setAddingTrackId] = useState(null);
   const uploadInputRef = useRef(null);
 
@@ -176,7 +180,7 @@ export default function MusicModal({
           <input
             type="text"
             className="murk-search-input"
-            placeholder="Search Arijit, Kumar Sanu, Udit Narayan, Ek Villain, 90s..."
+            placeholder="Search Dhurandhar, Shreya Ghoshal, SRK, Salman, Akshay, Sanju Rathod..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -200,10 +204,60 @@ export default function MusicModal({
     );
   };
 
-  const visibleMashups = filterTracks(BOLLYWOOD_MASHUPS, moodFilter, mashupFilterText);
-  const visible90s = filterTracks(BOLLYWOOD_90S, ninetiesMoodFilter, ninetiesFilterText);
+  const renderTrackBrowser = ({
+    tracks,
+    moods,
+    activeMood,
+    onMoodChange,
+    filterText,
+    onFilterChange,
+    placeholder,
+    queueLabel,
+  }) => {
+    const visible = filterTracks(tracks, activeMood, filterText);
+    return (
+      <>
+        <input
+          type="text"
+          className="murk-search-input"
+          placeholder={placeholder}
+          value={filterText}
+          onChange={(e) => onFilterChange(e.target.value)}
+        />
+        <div className="music-pill-bar">
+          {moods.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className={`music-filter-pill ${activeMood === m ? 'is-active' : ''}`}
+              onClick={() => onMoodChange(m)}
+            >
+              {m}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="music-primary-btn"
+            style={{ marginLeft: 'auto' }}
+            onClick={() => pondAudio.setQueue(visible, 0, queueLabel, true)}
+          >
+            ▶ Play All ({visible.length})
+          </button>
+        </div>
+        <div className="music-track-list">
+          {visible.map((t) => renderTrackRow(t, visible, queueLabel))}
+        </div>
+      </>
+    );
+  };
 
   const likedTracks = allTracks.filter((t) => likedIds.includes(t.id));
+
+  const sectionTitles = {
+    create: 'create playlist',
+    '90s': '90s · srk, salman & akshay',
+    marathi: 'marathi songs & mashups',
+  };
 
   return (
     <div
@@ -216,20 +270,15 @@ export default function MusicModal({
         <div className="murk-modal-header">
           <div>
             <h2 className="murk-modal-title">
-              {activeSection === 'create'
-                ? 'create playlist'
-                : activeSection === '90s'
-                  ? "90s bollywood"
-                  : activeSection}
+              {sectionTitles[activeSection] || activeSection}
             </h2>
             <p className="music-modal-sub">
-              {activeSection === 'mashups' && 'Curated non-stop Bollywood mashups ready to stream in the pond.'}
-              {activeSection === '90s' && 'Golden 90s Bollywood classics & nostalgic 90s DJ mashups.'}
+              {activeSection === 'mashups' && 'Latest Bollywood hits (Dhurandhar, Saiyaara, Stree 2), Shreya Ghoshal mashups & OG mixes.'}
+              {activeSection === '90s' && 'Iconic OG classics of Shah Rukh Khan, Salman Khan, Akshay Kumar & 90s mashups.'}
+              {activeSection === 'marathi' && 'Dedicated Marathi collection — Sanju Rathod hits, Marathi DJ mashups & chartbusters.'}
               {activeSection === 'playlists' && 'Play curated mixes or open and customize your own playlists.'}
-              {activeSection === 'create' && 'Pick a name, choose your mood, and bundle your favorite mashups.'}
-              {activeSection === 'library' && 'Your liked mashups, uploaded MP3s, and nature soundscapes.'}
-              {activeSection === 'about' && 'Notes on PLAYLIST — interactive pond music & mashup studio.'}
-              {activeSection === 'contact' && 'Send a mashup request or feedback down the stream.'}
+              {activeSection === 'create' && 'Pick a name, choose your mood, and bundle your favorite songs & mashups.'}
+              {activeSection === 'library' && 'Your liked songs, uploaded MP3s, and nature soundscapes.'}
             </p>
           </div>
           <button type="button" className="murk-modal-close" onClick={onClose}>
@@ -237,77 +286,44 @@ export default function MusicModal({
           </button>
         </div>
 
-        {/* 1. BOLLYWOOD MASHUPS */}
-        {activeSection === 'mashups' && (
-          <>
-            <input
-              type="text"
-              className="murk-search-input"
-              placeholder={`Filter ${BOLLYWOOD_MASHUPS.length} Bollywood songs & mashups (e.g. Arijit, KK, Aashiqui, Apna Bana Le)...`}
-              value={mashupFilterText}
-              onChange={(e) => setMashupFilterText(e.target.value)}
-            />
-            <div className="music-pill-bar">
-              {MOODS.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`music-filter-pill ${moodFilter === m ? 'is-active' : ''}`}
-                  onClick={() => setMoodFilter(m)}
-                >
-                  {m}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="music-primary-btn"
-                style={{ marginLeft: 'auto' }}
-                onClick={() => pondAudio.setQueue(visibleMashups, 0, `${moodFilter} Mix`, true)}
-              >
-                ▶ Play All ({visibleMashups.length})
-              </button>
-            </div>
-            <div className="music-track-list">
-              {visibleMashups.map((t) => renderTrackRow(t, visibleMashups, `${moodFilter} Mix`))}
-            </div>
-          </>
-        )}
+        {/* 1. BOLLYWOOD MASHUPS & LATEST */}
+        {activeSection === 'mashups' &&
+          renderTrackBrowser({
+            tracks: BOLLYWOOD_MASHUPS,
+            moods: MOODS,
+            activeMood: moodFilter,
+            onMoodChange: setMoodFilter,
+            filterText: mashupFilterText,
+            onFilterChange: setMashupFilterText,
+            placeholder: `Filter ${BOLLYWOOD_MASHUPS.length} Bollywood hits & mashups (Dhurandhar, Saiyaara, Shreya Ghoshal, Arijit)...`,
+            queueLabel: `${moodFilter} Mix`,
+          })}
 
-        {/* 1B. OLD 90S BOLLYWOOD SONGS & MASHUPS */}
-        {activeSection === '90s' && (
-          <>
-            <input
-              type="text"
-              className="murk-search-input"
-              placeholder={`Filter ${BOLLYWOOD_90S.length} 90s Bollywood songs & mashups (Kumar Sanu, Alka, Udit, DDLJ, 90s Mashup)...`}
-              value={ninetiesFilterText}
-              onChange={(e) => setNinetiesFilterText(e.target.value)}
-            />
-            <div className="music-pill-bar">
-              {MOODS_90S.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`music-filter-pill ${ninetiesMoodFilter === m ? 'is-active' : ''}`}
-                  onClick={() => setNinetiesMoodFilter(m)}
-                >
-                  {m}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="music-primary-btn"
-                style={{ marginLeft: 'auto' }}
-                onClick={() => pondAudio.setQueue(visible90s, 0, `90s ${ninetiesMoodFilter}`, true)}
-              >
-                ▶ Play All ({visible90s.length})
-              </button>
-            </div>
-            <div className="music-track-list">
-              {visible90s.map((t) => renderTrackRow(t, visible90s, `90s ${ninetiesMoodFilter}`))}
-            </div>
-          </>
-        )}
+        {/* 1B. OG 90S — SRK, SALMAN KHAN, AKSHAY KUMAR & 90S MASHUPS */}
+        {activeSection === '90s' &&
+          renderTrackBrowser({
+            tracks: BOLLYWOOD_90S,
+            moods: MOODS_90S,
+            activeMood: ninetiesMoodFilter,
+            onMoodChange: setNinetiesMoodFilter,
+            filterText: ninetiesFilterText,
+            onFilterChange: setNinetiesFilterText,
+            placeholder: `Filter ${BOLLYWOOD_90S.length} OG hits (DDLJ, Kuch Kuch Hota Hai, Dabangg, Mohra, 90s Mashup)...`,
+            queueLabel: `90s ${ninetiesMoodFilter}`,
+          })}
+
+        {/* 1C. MARATHI SONGS & MASHUPS */}
+        {activeSection === 'marathi' &&
+          renderTrackBrowser({
+            tracks: MARATHI_TRACKS,
+            moods: MOODS_MARATHI,
+            activeMood: marathiMoodFilter,
+            onMoodChange: setMarathiMoodFilter,
+            filterText: marathiFilterText,
+            onFilterChange: setMarathiFilterText,
+            placeholder: `Filter ${MARATHI_TRACKS.length} Marathi songs & mashups (Sanju Rathod, Gulabi Sadi, Chandra, Zingaat)...`,
+            queueLabel: `Marathi ${marathiMoodFilter}`,
+          })}
 
         {/* 2. PLAYLISTS */}
         {activeSection === 'playlists' && (
@@ -441,7 +457,7 @@ export default function MusicModal({
                 Choose tracks ({selectedIds.length} selected)
               </div>
               <div className="music-checklist">
-                {[...customTracks, ...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S, ...AMBIENT_TRACKS].map((t) => {
+                {[...customTracks, ...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S, ...MARATHI_TRACKS, ...AMBIENT_TRACKS].map((t) => {
                   const checked = selectedIds.includes(t.id);
                   return (
                     <label key={t.id} className={`music-check-item ${checked ? 'is-checked' : ''}`}>
@@ -529,46 +545,6 @@ export default function MusicModal({
               {AMBIENT_TRACKS.map((t) => renderTrackRow(t, AMBIENT_TRACKS, 'Pond Ambience'))}
             </div>
           </>
-        )}
-
-        {/* 5. ABOUT */}
-        {activeSection === 'about' && (
-          <div className="murk-specimen-grid">
-            <div className="murk-specimen-item">
-              <div className="murk-specimen-tag">Music Pond</div>
-              <div className="murk-specimen-name">PLAYLIST</div>
-              <div className="murk-specimen-desc">
-                A living jade pond music player combining Bollywood mashup mixes, custom playlists, WebGL ripples, and 5 swimming koi fish.
-              </div>
-            </div>
-            <div className="murk-specimen-item">
-              <div className="murk-specimen-tag">Controls</div>
-              <div className="murk-specimen-name">Play & Interact</div>
-              <div className="murk-specimen-desc">
-                Feed the koi with your worm cursor, double-click to make them leap, press Del/Backspace to pop bubbles, and create your own mashup playlists.
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 6. CONTACT */}
-        {activeSection === 'contact' && (
-          <div className="murk-specimen-grid">
-            <div className="murk-specimen-item">
-              <div className="murk-specimen-tag">Requests</div>
-              <div className="murk-specimen-name">hello@playlist.pond</div>
-              <div className="murk-specimen-desc">
-                Suggest Bollywood mashups, late-night lofi sets, or custom pond themes.
-              </div>
-            </div>
-            <div className="murk-specimen-item">
-              <div className="murk-specimen-tag">GitHub</div>
-              <div className="murk-specimen-name">PiyushVasaikar/Playlist</div>
-              <div className="murk-specimen-desc">
-                Built with React, Vite, WebGL shaders, Web Audio API, and Streamlit.
-              </div>
-            </div>
-          </div>
         )}
       </div>
     </div>

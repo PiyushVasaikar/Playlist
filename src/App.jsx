@@ -4,7 +4,7 @@ import PondRadio from './components/PondRadio';
 import MusicModal from './components/MusicModal';
 import { DEFAULT_PLAYLISTS } from './audio/pondAudio';
 
-const NAV_ITEMS = ['home', 'mashups', '90s', 'playlists', 'create', 'library', 'about', 'contact'];
+const NAV_ITEMS = ['home', 'mashups', '90s', 'marathi', 'playlists', 'create', 'library'];
 const STORAGE_PLAYLISTS_KEY = 'playlist_pond_playlists_v1';
 const STORAGE_LIKED_KEY = 'playlist_pond_liked_v1';
 
@@ -47,7 +47,7 @@ export default function App() {
     } catch {
       // Fallback
     }
-    return ['ek-villain-mashup', 'arijit-singh-mashup'];
+    return ['ek-villain-mashup', 'bolly-arijit-singh-mashup'];
   });
 
   useEffect(() => {

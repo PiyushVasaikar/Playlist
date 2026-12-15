@@ -1,9 +1,10 @@
-// Audio engine for PLAYLIST: streams 180+ Bollywood songs & mashups (including 90s classics),
-// custom local MP3s, playlist queues, and procedural Web Audio nature soundscapes + pond SFX.
+// Audio engine for PLAYLIST: streams curated Bollywood mashups, latest hits (Dhurandhar,
+// Saiyaara, Stree 2), Shreya Ghoshal specials, OG 90s Khans, and Marathi/Sanju Rathod tracks.
 import { BOLLYWOOD_MASHUPS } from './bollywoodCatalog';
 import { BOLLYWOOD_90S } from './bollywood90sCatalog';
+import { MARATHI_TRACKS } from './marathiCatalog';
 
-export { BOLLYWOOD_MASHUPS, BOLLYWOOD_90S };
+export { BOLLYWOOD_MASHUPS, BOLLYWOOD_90S, MARATHI_TRACKS };
 
 export const AMBIENT_TRACKS = [
   {
@@ -32,28 +33,56 @@ export const AMBIENT_TRACKS = [
   },
 ];
 
-export const POND_TRACKS = [...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S, ...AMBIENT_TRACKS];
+export const POND_TRACKS = [
+  ...BOLLYWOOD_MASHUPS,
+  ...BOLLYWOOD_90S,
+  ...MARATHI_TRACKS,
+  ...AMBIENT_TRACKS,
+];
 
 export const DEFAULT_PLAYLISTS = [
+  {
+    id: 'latest-dhurandhar',
+    name: 'Latest Hits & Dhurandhar',
+    vibe: 'Dhurandhar · Saiyaara · Stree 2',
+    trackIds: BOLLYWOOD_MASHUPS.filter((t) => t.mood === 'Latest')
+      .slice(0, 16)
+      .map((t) => t.id),
+    builtin: true,
+  },
+  {
+    id: 'shreya-special',
+    name: 'Shreya Ghoshal Mashups & Hits',
+    vibe: 'Melodies & Medleys',
+    trackIds: BOLLYWOOD_MASHUPS.filter((t) => t.mood === 'Shreya Ghoshal').map((t) => t.id),
+    builtin: true,
+  },
+  {
+    id: 'marathi-sanju-mix',
+    name: 'Marathi & Sanju Rathod Mix',
+    vibe: 'Gulabi Sadi · DJ Mashups',
+    trackIds: MARATHI_TRACKS.slice(0, 18).map((t) => t.id),
+    builtin: true,
+  },
+  {
+    id: '90s-classics',
+    name: 'OG 90s · SRK, Salman & Akshay',
+    vibe: '90s Hits & Mashups',
+    trackIds: BOLLYWOOD_90S.slice(0, 20).map((t) => t.id),
+    builtin: true,
+  },
   {
     id: 'monsoon-mashups',
     name: 'Monsoon Mashups',
     vibe: 'Rainy Romantic',
     trackIds: [
       'ek-villain-mashup',
-      'hasi-ban-gaye-mashup',
-      'arijit-singh-mashup',
-      'aashiqui-2-mashup-dj-kiran-kamath',
-      'love-mashup-2016-dj-kiran-kamath',
+      'bolly-hasi-ban-gaye-mashup',
+      'bolly-arijit-singh-mashup',
+      'bolly-aashiqui-2-mashup',
+      'bolly-love-mashup-2016',
       'light-rain',
     ],
-    builtin: true,
-  },
-  {
-    id: '90s-classics',
-    name: '90s Classics & Mashups',
-    vibe: 'Golden 90s Era',
-    trackIds: BOLLYWOOD_90S.slice(0, 18).map((t) => t.id),
     builtin: true,
   },
   {
@@ -61,20 +90,20 @@ export const DEFAULT_PLAYLISTS = [
     name: 'Midnight Bollywood Lofi',
     vibe: 'Chill & Nostalgic',
     trackIds: [
-      'kk-emraan-lofi',
-      'journey-of-love',
-      'arijit-mind-relaxing',
-      'atif-aslam-hits',
-      'bhediya-2022-apna-bana-le',
-      'atrangi-re-2021-rait-zara-si',
+      'bolly-kk-emraan-hashmi-mashup',
+      'bolly-journey-of-love-mashup',
+      'bolly-midnight-arijit-lofi',
+      'bolly-atif-aslam-romantic-mashup',
+      'bolly-apna-bana-le',
+      'bolly-rait-zara-si',
     ],
     builtin: true,
   },
   {
     id: 'all-mashups',
     name: 'All Bollywood Songs & Mashups',
-    vibe: '182 Tracks Rotation',
-    trackIds: [...BOLLYWOOD_MASHUPS, ...BOLLYWOOD_90S].map((t) => t.id),
+    vibe: `${BOLLYWOOD_MASHUPS.length} Hindi Tracks`,
+    trackIds: BOLLYWOOD_MASHUPS.map((t) => t.id),
     builtin: true,
   },
 ];
