@@ -539,6 +539,302 @@ body,
   border-color: rgba(155, 228, 178, 0.6);
 }
 
+/* Music / Mashup / Playlist UI */
+.music-modal-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: rgba(239, 243, 236, 0.72);
+}
+
+.music-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.music-filter-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(239, 243, 236, 0.78);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.music-filter-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.music-filter-pill.is-active {
+  background: rgba(139, 224, 164, 0.22);
+  border-color: rgba(139, 224, 164, 0.55);
+  color: #ffffff;
+}
+
+.music-primary-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: #eff3ec;
+  color: #163025;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.music-primary-btn:hover {
+  background: #ffffff;
+  transform: scale(1.03);
+}
+
+.music-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.music-track-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.music-track-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.music-track-row.is-playing {
+  background: rgba(139, 224, 164, 0.14);
+  border-color: rgba(139, 224, 164, 0.42);
+}
+
+.music-track-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(239, 243, 236, 0.9);
+  color: #163025;
+  font-size: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-track-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.music-track-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f4f7f2;
+}
+
+.music-track-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(239, 243, 236, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-mood-pill {
+  font-size: 9.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(139, 224, 164, 0.15);
+  color: #9be4b2;
+  letter-spacing: 0.04em;
+}
+
+.music-track-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.music-mini-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #eff3ec;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.music-mini-btn.is-liked {
+  color: #ff8e8e;
+  border-color: rgba(255, 142, 142, 0.4);
+}
+
+.music-add-popover {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  z-index: 50;
+  width: 190px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(16, 38, 29, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.music-popover-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(239, 243, 236, 0.55);
+  padding: 4px 7px;
+}
+
+.music-popover-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  color: #eff3ec;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.music-popover-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.music-playlist-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.music-playlist-card {
+  padding: 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.music-playlist-card.is-active {
+  border-color: rgba(139, 224, 164, 0.45);
+  background: rgba(139, 224, 164, 0.09);
+}
+
+.music-playlist-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.music-playlist-vibe {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9be4b2;
+}
+
+.music-playlist-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.1;
+  color: #f4f7f2;
+  margin-top: 2px;
+}
+
+.music-playlist-count {
+  font-size: 11px;
+  color: rgba(239, 243, 236, 0.65);
+  margin-top: 2px;
+}
+
+.music-create-form {
+  margin-top: 14px;
+}
+
+.music-form-row {
+  margin-top: 12px;
+}
+
+.music-label {
+  display: block;
+  font-size: 12px;
+  color: rgba(239, 243, 236, 0.85);
+}
+
+.music-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding-right: 4px;
+}
+
+.music-check-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.music-check-item.is-checked {
+  background: rgba(139, 224, 164, 0.14);
+  border-color: rgba(139, 224, 164, 0.4);
+}
+
+.music-section-heading {
+  margin-top: 18px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #9be4b2;
+}
+
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .murk-header {

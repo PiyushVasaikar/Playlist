@@ -1,29 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { pondAudio, POND_TRACKS } from '../audio/pondAudio';
+import { pondAudio } from '../audio/pondAudio';
 
 const DOT_COUNT = 24;
 
-export default function PondRadio({ onHoverChange, onTrackStateChange }) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [trackIndex, setTrackIndex] = useState(0);
-  const [isLoop, setIsLoop] = useState(true);
+export default function PondRadio({ onHoverChange, onTrackStateChange, onUploadTracks }) {
+  const [audioState, setAudioState] = useState(() => pondAudio.getState());
   const [pulsePhase, setPulsePhase] = useState(0);
-  const [customTitle, setCustomTitle] = useState(null);
   const fileInputRef = useRef(null);
 
-  const track = POND_TRACKS[trackIndex];
-  const displayTitle = customTitle || track.title;
+  const { isPlaying, loop, track, queueName } = audioState;
 
   useEffect(() => {
-    pondAudio.onTrackEnded = () => setIsPlaying(false);
-    return () => {
-      pondAudio.onTrackEnded = null;
-    };
+    const unsub = pondAudio.subscribe((next) => setAudioState(next));
+    return unsub;
   }, []);
 
   useEffect(() => {
-    onTrackStateChange?.({ isPlaying, trackId: track.id });
-  }, [isPlaying, track.id, onTrackStateChange]);
+    onTrackStateChange?.({ isPlaying, trackId: track?.id });
+  }, [isPlaying, track?.id, onTrackStateChange]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -34,40 +28,27 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
   }, [isPlaying]);
 
   const handleTogglePlay = () => {
-    const next = pondAudio.toggle();
-    setIsPlaying(next);
+    pondAudio.toggle();
   };
 
   const handlePrev = () => {
-    setCustomTitle(null);
-    const nextIdx = (trackIndex - 1 + POND_TRACKS.length) % POND_TRACKS.length;
-    setTrackIndex(nextIdx);
-    if (isPlaying) {
-      pondAudio.startTrack(nextIdx);
-    }
+    pondAudio.prev();
   };
 
   const handleNext = () => {
-    setCustomTitle(null);
-    const nextIdx = (trackIndex + 1) % POND_TRACKS.length;
-    setTrackIndex(nextIdx);
-    if (isPlaying) {
-      pondAudio.startTrack(nextIdx);
-    }
+    pondAudio.next();
   };
 
   const handleToggleLoop = () => {
-    const nextLoop = !isLoop;
-    setIsLoop(nextLoop);
-    pondAudio.loop = nextLoop;
+    pondAudio.loop = !loop;
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const name = pondAudio.loadCustomFile(file);
-    setCustomTitle(name);
-    setIsPlaying(true);
+    const added = pondAudio.addCustomFiles(e.target.files);
+    if (added.length > 0) {
+      onUploadTracks?.(added);
+      pondAudio.playTrack(added[0], added, 'My Uploads');
+    }
     e.target.value = '';
   };
 
@@ -89,11 +70,12 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
           </div>
           <div style={{ minWidth: 0 }}>
             <div className="pond-radio-title">Pond radio</div>
-            <div className="pond-radio-subtitle">Field recordings for small wet things.</div>
+            <div className="pond-radio-subtitle" title={track?.subtitle}>
+              {queueName ? `${queueName} · ${track?.subtitle || 'Bollywood mixes'}` : 'Bollywood mashups & rainy vibes.'}
+            </div>
           </div>
         </div>
 
-        {/* Droplet icon */}
         <svg
           className="pond-radio-drop"
           width="11"
@@ -135,7 +117,7 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
           LIVE
         </span>
         <span style={{ maxWidth: 165, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {displayTitle}
+          {track?.title || 'Bollywood Mashup'}
         </span>
       </div>
 
@@ -145,6 +127,7 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
             ref={fileInputRef}
             type="file"
             accept="audio/*"
+            multiple
             onChange={handleFileChange}
             style={{ display: 'none' }}
           />
@@ -152,8 +135,8 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
             type="button"
             className="pond-radio-btn"
             onClick={() => fileInputRef.current?.click()}
-            aria-label="Load custom song file"
-            title="Load your own MP3"
+            aria-label="Load custom song files"
+            title="Upload MP3s"
           >
             <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
               <path d="M6 12V3.5L13 2V10.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -162,12 +145,13 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
             </svg>
           </button>
         </div>
+
         <div className="pond-radio-center-controls">
           <button
             type="button"
             className="pond-radio-btn"
             onClick={handlePrev}
-            aria-label="Previous field recording"
+            aria-label="Previous track"
             title="Previous track"
           >
             <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
@@ -199,7 +183,7 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
             type="button"
             className="pond-radio-btn"
             onClick={handleNext}
-            aria-label="Next field recording"
+            aria-label="Next track"
             title="Next track"
           >
             <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor">
@@ -212,10 +196,10 @@ export default function PondRadio({ onHoverChange, onTrackStateChange }) {
         <div className="pond-radio-loop-wrap">
           <button
             type="button"
-            className={`pond-radio-btn ${isLoop ? 'is-active' : ''}`}
+            className={`pond-radio-btn ${loop ? 'is-active' : ''}`}
             onClick={handleToggleLoop}
             aria-label="Toggle loop"
-            title="Loop recording"
+            title="Loop"
           >
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
               <path d="M11.5 3.5H4.5C2.85 3.5 1.5 4.85 1.5 6.5V7" strokeLinecap="round" />

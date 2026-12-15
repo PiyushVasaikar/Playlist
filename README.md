@@ -1,27 +1,27 @@
 # PLAYLIST — the shallow end
 
-An interactive jade-pond web experience built with React, Vite, WebGL shaders, and Web Audio — wrapped for one-click deployment on Streamlit.
+An interactive jade-pond Bollywood music & mashup web experience built with React, Vite, WebGL shaders, and Web Audio — wrapped for one-click deployment on Streamlit.
 
 ## Screenshots
 
-### Interactive Pond & Koi School (`home`)
+### Interactive Pond, 5 Koi Fish & Pond Radio (`home`)
 ![PLAYLIST Interactive Pond](screenshots/preview-home.png)
+
+### Bollywood Mashups Browser (`mashups`)
+![PLAYLIST Bollywood Mashups](screenshots/preview-mashups.png)
 
 ### Double-Click Koi Leap & Splash Ripples
 ![PLAYLIST Koi Leap Animation](screenshots/preview-leap.png)
-
-### Glassmorphic Archive View (`specimens`)
-![PLAYLIST Specimens Archive](screenshots/preview-specimens.png)
 
 ---
 
 ## Features
 
+- **9 Real Bollywood Mashups** (`src/audio/pondAudio.js`): Stream *Ek Villain Mashup*, *Arijit Singh Mashup*, *Hasi Ban Gaye Mashup*, *KK × Emraan Hashmi Lofi*, *Journey Of Love Mashup*, *Atif Aslam Romantic Mashup*, *Bollywood Love Mashup*, *Midnight Arijit Lofi*, and *Bollywood Hits Mix*, filterable by mood (`Romantic`, `Lofi`, `Arijit`, `Monsoon`, `Acoustic`, `Party`).
+- **Create & Manage Custom Playlists** (`src/components/MusicModal.jsx`, `src/App.jsx`): Build custom playlists under **`create`**, pick a vibe/mood, check tracks to include, save locally in `localStorage`, add/remove tracks with `+`, and queue entire playlists into **Pond radio**.
+- **My Library & Local MP3 Upload** (`library`): Like mashups (`♥`), upload your own `.mp3` / `.m4a` / `.wav` songs (`♫`), or switch to ambient pond soundscapes (`Light rain`, `Morning frogs`, `Reed wind`, `Deep murk`).
 - **WebGL Shallow-Water Physics & Caustics** (`src/pond/webglWater.js`): 2D wave-equation ripple heightfield with slow-motion propagation, sunlight specular flashing, chromatic refraction, and drifting cellular caustics.
-- **5 Articulated 3D Koi Fish** (`src/pond/webglFish.js`, `src/pond/pondEntities.js`): Smooth spine-kinematic swimming with 5 natural koi color variants, procedural scale sheen, translucent rayed veil fins, peer separation, worm-hunting strikes, and parabolic 3D leaps on double-click.
-- **Segmented Earthworm Cursor & Surface Ecology**: Trailing 13-segment pink earthworm cursor emitting wake ripples, floating V-notched lilypads with pink lotus blossoms, drifting duckweed clusters, and glistening surface bubbles that raft along the floating **`PLAYLIST`** typography.
-- **Pond Radio** (`src/components/PondRadio.jsx`, `src/audio/pondAudio.js`): Translucent glassmorphic player featuring **Bollywood Mashup** MP3 playback, **Bollywood Hits Mix**, procedural Web Audio nature soundscapes (`Light rain`, `Morning frogs`, `Reed wind`, `Deep murk`), loop toggle, and a custom local MP3 loader (`♫`).
-- **Editorial Navigation & Archive** (`src/App.jsx`, `src/components/ArchiveModal.jsx`): Interactive overlays for `shallows`, `sunk`, `specimens`, `the jar`, `about`, `contact`, and live search.
+- **5 Articulated 3D Koi Fish & Worm Cursor** (`src/pond/webglFish.js`, `src/pond/pondEntities.js`): 5 natural koi variants swimming with smooth spine kinematics, translucent rayed veil fins, worm-hunting strikes, parabolic 3D leaps on double-click, floating lilypads & lotus blossoms, and bubbles rafting against **`PLAYLIST`**.
 
 ## Interactive Controls
 
@@ -29,9 +29,10 @@ An interactive jade-pond web experience built with React, Vite, WebGL shaders, a
 | --- | --- |
 | **Move mouse** | Guides the pink earthworm across the pond; koi fish hunt and swallow it |
 | **Click** | Sends concentric ripples across the water surface |
-| **Double-click** | Makes the koi fish leap above the surface with splashes and droplets |
+| **Double-click** | Makes all 5 koi fish leap above the surface with splashes and droplets |
 | **`Del` / `Backspace`** | Pops all floating surface bubbles |
-| **Pond radio (`▶` / `<` `>` / `♫`)** | Plays **Bollywood Mashup**, switches tracks, loops, or loads a local audio file |
+| **Pond radio (`▶` / `<` `>` / `♫`)** | Plays the active playlist, skips tracks, loops, or uploads local MP3s |
+| **Top Nav (`mashups`, `playlists`, `create`, `library`)** | Browse mashups, play or create playlists, upload tracks, and search |
 
 ## Run Locally
 
@@ -65,12 +66,12 @@ Playlist/
 ├── public/audio/bollywood-mashup.mp3
 ├── screenshots/
 │   ├── preview-home.png
-│   ├── preview-leap.png
-│   └── preview-specimens.png
+│   ├── preview-mashups.png
+│   └── preview-leap.png
 ├── src/
 │   ├── audio/pondAudio.js
 │   ├── components/
-│   │   ├── ArchiveModal.jsx
+│   │   ├── MusicModal.jsx
 │   │   └── PondRadio.jsx
 │   ├── pond/
 │   │   ├── PondCanvas.jsx

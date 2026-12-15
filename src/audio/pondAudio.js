@@ -1,37 +1,127 @@
-// Procedural Web Audio API soundscape & pond SFX engine for Pond radio
+// Audio engine for PLAYLIST: streams real Bollywood Mashups, custom local MP3s,
+// playlist queues, and procedural Web Audio nature soundscapes + pond SFX.
 
-export const POND_TRACKS = [
+const BASE_ARCHIVE =
+  'https://archive.org/download/best-bollywood-love-mashup-2026-hindi-romantic-songs-soulful-love-songs-bollywoo_202608';
+
+export const BOLLYWOOD_MASHUPS = [
   {
-    id: 'bollywood-mashup',
-    title: 'Bollywood Mashup',
-    subtitle: 'Original Bollywood mashup mix',
-    src: (typeof window !== 'undefined' && window.__MURK_BOLLYWOOD_AUDIO__) || '/audio/bollywood-mashup.mp3',
+    id: 'ek-villain-mashup',
+    title: 'Ek Villain Mashup',
+    subtitle: 'DJ Shadow · Bollywood Mix',
+    mood: 'Romantic',
+    src:
+      (typeof window !== 'undefined' && window.__MURK_BOLLYWOOD_AUDIO__) ||
+      '/audio/bollywood-mashup.mp3',
   },
   {
-    id: 'bollywood-hits',
+    id: 'arijit-singh-mashup',
+    title: 'Arijit Singh Mashup',
+    subtitle: 'Robby Rai · Acoustic & Soul',
+    mood: 'Arijit',
+    src: 'https://archive.org/download/HasiBanGayeMashupNehaKakkarMyMp3Song.Com/Arijit%20Singh%20Mashup%20(2014)%20-%20Robby%20Rai%20[DJMaza.Info].mp3',
+  },
+  {
+    id: 'hasi-ban-gaye-mashup',
+    title: 'Hasi Ban Gaye Mashup',
+    subtitle: 'Neha Kakkar · Rainy Vibes',
+    mood: 'Monsoon',
+    src: 'https://archive.org/download/HasiBanGayeMashupNehaKakkarMyMp3Song.Com/Hasi_Ban_Gaye_Mashup_-_Neha_Kakkar(MyMp3Song.Com).mp3',
+  },
+  {
+    id: 'kk-emraan-lofi',
+    title: 'KK × Emraan Hashmi Mashup',
+    subtitle: 'Non-Stop Lofi Jukebox',
+    mood: 'Lofi',
+    src: `${BASE_ARCHIVE}/K.K_X_Emraan_Hashmi_Mashup__Non-Stop_Jukebox__Part_-_2___Lo-fi_2307___Best_of_KK_Mashup__%23kkforever(256k).mp3`,
+  },
+  {
+    id: 'journey-of-love',
+    title: 'Journey Of Love Mashup',
+    subtitle: 'Arijit Singh · Tum Ho × Bairan',
+    mood: 'Lofi',
+    src: `${BASE_ARCHIVE}/Journey_Of_Love_Mashup___R-Fi_Muzik___Arijit_Singh___Latest_Romantic_Songs___Tum_Ho_X_Bairan(256k).mp3`,
+  },
+  {
+    id: 'atif-aslam-hits',
+    title: 'Atif Aslam Romantic Mashup',
+    subtitle: 'Evergreen Hindi Love Mix',
+    mood: 'Acoustic',
+    src: `${BASE_ARCHIVE}/Best_of_Atif_Aslam_Romantic_Hits_-_Jukebox___Evergreen_Songs_Of_Atif_Aslam___Hindi_Love_Songs(256k).mp3`,
+  },
+  {
+    id: 'pyaar-ke-sur',
+    title: 'Bollywood Love Mashup',
+    subtitle: 'Pyaar Ke Sur · Soulful Mix',
+    mood: 'Romantic',
+    src: `${BASE_ARCHIVE}/Best%20Bollywood%20Love%20Mashup%202026%20%E2%9D%A4%EF%B8%8F%20Hindi%20Romantic%20Songs%20%20Soulful%20Love%20Songs%20%20Bollywood%20Mashup%20-%20Pyaar%20Ke%20Sur.mp3`,
+  },
+  {
+    id: 'arijit-mind-relaxing',
+    title: 'Midnight Arijit Lofi',
+    subtitle: 'Soft Rain & Late Night Chill',
+    mood: 'Lofi',
+    src: `${BASE_ARCHIVE}/Mind_relaxing_lofi_song_Arijit_Singh___Soft_songs___Arijit_Singh_songs___best_lofi_song(256k).mp3`,
+  },
+  {
+    id: 'bollywood-hits-mix',
     title: 'Bollywood Hits Mix',
-    subtitle: 'Non-stop Bollywood mashup',
+    subtitle: 'Non-stop Mashup Collection',
+    mood: 'Party',
     src: 'https://archive.org/download/mashup-hits_202202/Mashup%20Hits.mp3',
   },
+];
+
+export const AMBIENT_TRACKS = [
   {
     id: 'light-rain',
     title: 'Light rain',
     subtitle: 'Soft drizzle across floating pads',
+    mood: 'Ambience',
   },
   {
     id: 'morning-frogs',
     title: 'Morning frogs',
     subtitle: 'Chorus along the shallow reeds',
+    mood: 'Ambience',
   },
   {
     id: 'reed-wind',
     title: 'Reed wind',
     subtitle: 'Warm breeze over green water',
+    mood: 'Ambience',
   },
   {
     id: 'deep-murk',
     title: 'Deep murk',
     subtitle: 'Submerged currents & slow bubbles',
+    mood: 'Ambience',
+  },
+];
+
+export const POND_TRACKS = [...BOLLYWOOD_MASHUPS, ...AMBIENT_TRACKS];
+
+export const DEFAULT_PLAYLISTS = [
+  {
+    id: 'monsoon-mashups',
+    name: 'Monsoon Mashups',
+    vibe: 'Rainy Romantic',
+    trackIds: ['ek-villain-mashup', 'hasi-ban-gaye-mashup', 'arijit-singh-mashup', 'light-rain'],
+    builtin: true,
+  },
+  {
+    id: 'late-night-lofi',
+    name: 'Midnight Bollywood Lofi',
+    vibe: 'Chill & Nostalgic',
+    trackIds: ['kk-emraan-lofi', 'journey-of-love', 'arijit-mind-relaxing', 'atif-aslam-hits'],
+    builtin: true,
+  },
+  {
+    id: 'all-mashups',
+    name: 'All Bollywood Mashups',
+    vibe: 'Full Rotation',
+    trackIds: BOLLYWOOD_MASHUPS.map((t) => t.id),
+    builtin: true,
   },
 ];
 
@@ -42,14 +132,41 @@ class PondAudioEngine {
     this.trackGain = null;
     this.isPlaying = false;
     this._loop = true;
-    this.currentTrackIndex = 0;
+    this.queue = [...POND_TRACKS];
+    this.queueName = 'All Mashups';
+    this.currentIndex = 0;
     this.activeNodes = [];
     this.timers = [];
     this.noiseBuffer = null;
-    this.onTrackEnded = null;
     this.audioEl = null;
-    this.customUrl = null;
-    this.customTitle = null;
+    this.customTracks = [];
+    this.listeners = new Set();
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  notify() {
+    const state = this.getState();
+    this.listeners.forEach((fn) => fn(state));
+  }
+
+  getCurrentTrack() {
+    return this.queue[this.currentIndex] || POND_TRACKS[0];
+  }
+
+  getState() {
+    const track = this.getCurrentTrack();
+    return {
+      isPlaying: this.isPlaying,
+      loop: this._loop,
+      track,
+      currentIndex: this.currentIndex,
+      queue: this.queue,
+      queueName: this.queueName,
+    };
   }
 
   get loop() {
@@ -59,40 +176,9 @@ class PondAudioEngine {
   set loop(val) {
     this._loop = Boolean(val);
     if (this.audioEl) {
-      this.audioEl.loop = this._loop;
+      this.audioEl.loop = this._loop && this.queue.length === 1;
     }
-  }
-
-  ensureAudioElement() {
-    if (!this.audioEl) {
-      this.audioEl = new Audio();
-      this.audioEl.preload = 'auto';
-      this.audioEl.volume = 0.78;
-      this.audioEl.loop = this._loop;
-      this.audioEl.addEventListener('ended', () => {
-        if (!this._loop) {
-          this.isPlaying = false;
-          this.onTrackEnded?.();
-        }
-      });
-    }
-    return this.audioEl;
-  }
-
-  loadCustomFile(file) {
-    if (!file) return null;
-    if (this.customUrl) {
-      URL.revokeObjectURL(this.customUrl);
-    }
-    this.customUrl = URL.createObjectURL(file);
-    this.customTitle = file.name.replace(/\.[^/.]+$/, '').slice(0, 26);
-    this.clearTrackNodes();
-    const audio = this.ensureAudioElement();
-    audio.src = this.customUrl;
-    audio.loop = this._loop;
-    audio.play().catch(() => {});
-    this.isPlaying = true;
-    return this.customTitle;
+    this.notify();
   }
 
   ensureContext() {
@@ -110,8 +196,31 @@ class PondAudioEngine {
       this.noiseBuffer = this.createPinkNoiseBuffer(4);
     }
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
     }
+  }
+
+  ensureAudioElement() {
+    if (!this.audioEl) {
+      this.audioEl = new Audio();
+      this.audioEl.preload = 'auto';
+      this.audioEl.volume = 0.80;
+      this.audioEl.addEventListener('ended', () => {
+        if (this.queue.length > 1) {
+          if (this.currentIndex < this.queue.length - 1 || this._loop) {
+            this.next();
+            return;
+          }
+        } else if (this._loop) {
+          this.audioEl.currentTime = 0;
+          this.audioEl.play().catch(() => {});
+          return;
+        }
+        this.isPlaying = false;
+        this.notify();
+      });
+    }
+    return this.audioEl;
   }
 
   createPinkNoiseBuffer(seconds) {
@@ -144,32 +253,77 @@ class PondAudioEngine {
         if (node.stop) node.stop();
         if (node.disconnect) node.disconnect();
       } catch {
-        // Ignore already stopped nodes
+        // Ignore stopped nodes
       }
     });
     this.activeNodes = [];
   }
 
+  setQueue(tracks, startIndex = 0, queueName = 'Playlist', autoPlay = true) {
+    if (!tracks || tracks.length === 0) return;
+    this.queue = [...tracks];
+    this.queueName = queueName;
+    this.currentIndex = ((startIndex % tracks.length) + tracks.length) % tracks.length;
+    if (autoPlay) {
+      this.startTrack(this.currentIndex);
+    } else {
+      this.notify();
+    }
+  }
+
+  playTrack(track, allTracks = null, queueName = null) {
+    if (!track) return;
+    if (allTracks && allTracks.length > 0) {
+      const idx = Math.max(0, allTracks.findIndex((t) => t.id === track.id));
+      this.setQueue(allTracks, idx, queueName || this.queueName, true);
+      return;
+    }
+    const existingIdx = this.queue.findIndex((t) => t.id === track.id);
+    if (existingIdx >= 0) {
+      this.startTrack(existingIdx);
+    } else {
+      this.setQueue([track, ...this.queue], 0, queueName || 'Now Playing', true);
+    }
+  }
+
+  addCustomFiles(fileList) {
+    const added = [];
+    for (const file of Array.from(fileList || [])) {
+      const url = URL.createObjectURL(file);
+      const title = file.name.replace(/\.[^/.]+$/, '').slice(0, 42);
+      const track = {
+        id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        title,
+        subtitle: 'Local MP3 Upload',
+        mood: 'Custom',
+        src: url,
+        isCustom: true,
+      };
+      this.customTracks.unshift(track);
+      added.push(track);
+    }
+    return added;
+  }
+
   startTrack(index) {
     this.ensureContext();
     this.clearTrackNodes();
-    this.currentTrackIndex = ((index % POND_TRACKS.length) + POND_TRACKS.length) % POND_TRACKS.length;
-    const track = POND_TRACKS[this.currentTrackIndex];
-    this.customTitle = null;
+    this.currentIndex = ((index % this.queue.length) + this.queue.length) % this.queue.length;
+    const track = this.getCurrentTrack();
 
-    if (track.src) {
-      // Real MP3 playback via HTMLAudioElement
+    if (track?.src) {
       const audio = this.ensureAudioElement();
-      if (audio.src !== new URL(track.src, window.location.href).href) {
+      const targetHref = new URL(track.src, window.location.href).href;
+      if (audio.src !== targetHref) {
         audio.src = track.src;
       }
-      audio.loop = this._loop;
+      audio.loop = this._loop && this.queue.length === 1;
       audio.play().catch(() => {});
       this.isPlaying = true;
+      this.notify();
       return;
     }
 
-    // Pause HTML5 audio if switching to a Web Audio nature track
     if (this.audioEl) {
       this.audioEl.pause();
     }
@@ -181,220 +335,65 @@ class PondAudioEngine {
 
     this.isPlaying = true;
 
-    if (track.id === 'light-rain') {
+    if (track?.id === 'light-rain') {
       this.buildRainLayer();
-    } else if (track.id === 'morning-frogs') {
+    } else if (track?.id === 'morning-frogs') {
       this.buildFrogsLayer();
-    } else if (track.id === 'reed-wind') {
+    } else if (track?.id === 'reed-wind') {
       this.buildWindLayer();
     } else {
       this.buildDeepMurkLayer();
     }
+
+    this.notify();
   }
 
-  buildBollywoodMashupLayer() {
-    // Stereo delay bus for lush Bollywood acoustic/lofi ambience
-    const delay = this.ctx.createDelay(1.0);
-    delay.delayTime.value = 0.3125;
-    const fb = this.ctx.createGain();
-    fb.gain.value = 0.34;
-    const delayLp = this.ctx.createBiquadFilter();
-    delayLp.type = 'lowpass';
-    delayLp.frequency.value = 2100;
-    const wetGain = this.ctx.createGain();
-    wetGain.gain.value = 0.38;
+  next() {
+    const nextIdx = (this.currentIndex + 1) % this.queue.length;
+    if (this.isPlaying) {
+      this.startTrack(nextIdx);
+    } else {
+      this.currentIndex = nextIdx;
+      this.notify();
+    }
+  }
 
-    delay.connect(delayLp);
-    delayLp.connect(fb);
-    fb.connect(delay);
-    delayLp.connect(wetGain);
-    wetGain.connect(this.trackGain);
+  prev() {
+    const prevIdx = (this.currentIndex - 1 + this.queue.length) % this.queue.length;
+    if (this.isPlaying) {
+      this.startTrack(prevIdx);
+    } else {
+      this.currentIndex = prevIdx;
+      this.notify();
+    }
+  }
 
-    // Subtle warm monsoon rain bed beneath the mashup
-    const rainSrc = this.ctx.createBufferSource();
-    rainSrc.buffer = this.noiseBuffer;
-    rainSrc.loop = true;
-    const rainLp = this.ctx.createBiquadFilter();
-    rainLp.type = 'lowpass';
-    rainLp.frequency.value = 1100;
-    const rainGain = this.ctx.createGain();
-    rainGain.gain.value = 0.14;
-    rainSrc.connect(rainLp);
-    rainLp.connect(rainGain);
-    rainGain.connect(this.trackGain);
-    rainSrc.start();
+  pause() {
+    this.isPlaying = false;
+    if (this.audioEl) {
+      this.audioEl.pause();
+    }
+    if (this.ctx) {
+      const now = this.ctx.currentTime;
+      this.trackGain.gain.cancelScheduledValues(now);
+      this.trackGain.gain.setValueAtTime(this.trackGain.gain.value, now);
+      this.trackGain.gain.linearRampToValueAtTime(0.0, now + 0.35);
+      setTimeout(() => {
+        if (!this.isPlaying) {
+          this.clearTrackNodes();
+        }
+      }, 380);
+    }
+    this.notify();
+  }
 
-    this.activeNodes.push(delay, fb, delayLp, wetGain, rainSrc, rainLp, rainGain);
-
-    const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
-
-    // 8-bar Bollywood mashup progression (2 contrasting 4-bar sections: Dm -> Bb -> Gm -> A7, then F -> C -> Bb -> A7)
-    const chords = [
-      [50, 57, 60, 65, 69], // Dm9
-      [46, 53, 57, 62, 65], // Bbmaj7
-      [43, 50, 55, 58, 62], // Gm7
-      [45, 52, 57, 61, 64], // A7
-      [53, 57, 60, 65, 69], // Fmaj7
-      [48, 55, 60, 64, 67], // C
-      [46, 53, 57, 62, 65], // Bbmaj7
-      [45, 52, 57, 61, 64], // A7
-    ];
-
-    // Expressive Bollywood melody phrases in 16-step bars (0 = rest, positive = MIDI note)
-    const melodyBars = [
-      [69, 0, 72, 74, 72, 0, 69, 67, 65, 0, 67, 69, 65, 0, 0, 0],
-      [65, 0, 69, 70, 69, 0, 65, 64, 62, 0, 64, 65, 69, 0, 0, 0],
-      [67, 0, 70, 72, 74, 0, 72, 70, 69, 0, 67, 65, 67, 0, 0, 0],
-      [69, 0, 67, 65, 64, 0, 65, 67, 64, 0, 61, 62, 64, 0, 0, 0],
-      // Mashup Section B (soaring romantic chorus)
-      [74, 0, 76, 77, 76, 0, 74, 72, 74, 0, 72, 69, 65, 0, 0, 0],
-      [72, 0, 74, 76, 74, 0, 72, 69, 67, 0, 69, 72, 74, 0, 0, 0],
-      [70, 0, 72, 74, 72, 0, 70, 69, 67, 0, 69, 70, 69, 0, 0, 0],
-      [69, 0, 67, 65, 64, 0, 67, 69, 64, 0, 0, 0, 62, 0, 0, 0],
-    ];
-
-    const playChord = (notes, startTime, dur) => {
-      notes.forEach((m, idx) => {
-        const osc = this.ctx.createOscillator();
-        const lp = this.ctx.createBiquadFilter();
-        const g = this.ctx.createGain();
-        osc.type = idx === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(midiToFreq(m), startTime);
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(950, startTime);
-        const vol = idx === 0 ? 0.14 : 0.055;
-        g.gain.setValueAtTime(0.0001, startTime);
-        g.gain.linearRampToValueAtTime(vol, startTime + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
-        osc.connect(lp);
-        lp.connect(g);
-        g.connect(this.trackGain);
-        osc.start(startTime);
-        osc.stop(startTime + dur + 0.05);
-      });
-    };
-
-    const playLeadPluck = (midi, prevMidi, startTime, dur) => {
-      const freq = midiToFreq(midi);
-      const osc1 = this.ctx.createOscillator();
-      const osc2 = this.ctx.createOscillator();
-      const bp = this.ctx.createBiquadFilter();
-      const g = this.ctx.createGain();
-
-      osc1.type = 'triangle';
-      osc2.type = 'sawtooth';
-      // Subtle Indian meend pitch slide from previous note
-      const startFreq = prevMidi ? lerpFreq(midiToFreq(prevMidi), freq, 0.72) : freq;
-      osc1.frequency.setValueAtTime(startFreq, startTime);
-      osc1.frequency.exponentialRampToValueAtTime(freq, startTime + 0.055);
-      osc2.frequency.setValueAtTime(startFreq * 2, startTime);
-      osc2.frequency.exponentialRampToValueAtTime(freq * 2, startTime + 0.055);
-
-      bp.type = 'lowpass';
-      bp.frequency.setValueAtTime(2400, startTime);
-      bp.frequency.exponentialRampToValueAtTime(750, startTime + dur);
-
-      g.gain.setValueAtTime(0.0001, startTime);
-      g.gain.linearRampToValueAtTime(0.14, startTime + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
-
-      const subG = this.ctx.createGain();
-      subG.gain.value = 0.18;
-      osc2.connect(subG);
-      osc1.connect(bp);
-      subG.connect(bp);
-      bp.connect(g);
-      g.connect(this.trackGain);
-      g.connect(delay);
-
-      osc1.start(startTime);
-      osc2.start(startTime);
-      osc1.stop(startTime + dur + 0.04);
-      osc2.stop(startTime + dur + 0.04);
-    };
-
-    const lerpFreq = (a, b, t) => a + (b - a) * t;
-
-    const playTablaBayan = (startTime, accent = 1.0) => {
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(142, startTime);
-      osc.frequency.exponentialRampToValueAtTime(56, startTime + 0.14);
-      g.gain.setValueAtTime(0.24 * accent, startTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.24);
-      osc.connect(g);
-      g.connect(this.trackGain);
-      osc.start(startTime);
-      osc.stop(startTime + 0.26);
-    };
-
-    const playTablaDayan = (startTime, pitch = 330, accent = 1.0) => {
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(pitch * 1.15, startTime);
-      osc.frequency.exponentialRampToValueAtTime(pitch, startTime + 0.035);
-      g.gain.setValueAtTime(0.12 * accent, startTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.11);
-      osc.connect(g);
-      g.connect(this.trackGain);
-      osc.start(startTime);
-      osc.stop(startTime + 0.13);
-    };
-
-    const playShaker = (startTime, accent = 1.0) => {
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.noiseBuffer;
-      const hp = this.ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 6200;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.045 * accent, startTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.045);
-      src.connect(hp);
-      hp.connect(g);
-      g.connect(this.trackGain);
-      src.start(startTime, Math.random() * 1.5, 0.06);
-    };
-
-    const stepSec = 0.15625; // 96 BPM 16th note
-    let stepIndex = 0;
-    let lastNote = 69;
-
-    const triggerStep = () => {
-      if (!this.isPlaying || !this.ctx) return;
-      const now = this.ctx.currentTime + 0.02;
-      const bar = Math.floor(stepIndex / 16) % 8;
-      const beatStep = stepIndex % 16;
-
-      if (beatStep === 0) {
-        playChord(chords[bar], now, stepSec * 15.5);
-      }
-
-      const note = melodyBars[bar][beatStep];
-      if (note > 0) {
-        playLeadPluck(note, lastNote, now, stepSec * 2.8);
-        lastNote = note;
-      }
-
-      // Keherwa / Bollywood lofi tabla pattern (Dha - Ge - Na - Tin / Na - Ka - Dhin - Na)
-      if (beatStep === 0 || beatStep === 6 || beatStep === 10) {
-        playTablaBayan(now, beatStep === 0 ? 1.0 : 0.72);
-      }
-      if (beatStep === 0 || beatStep === 4 || beatStep === 8 || beatStep === 12 || beatStep === 14) {
-        playTablaDayan(now, beatStep === 8 ? 370 : 320, beatStep % 4 === 0 ? 0.95 : 0.65);
-      }
-      if (beatStep % 2 === 1) {
-        playShaker(now, beatStep % 4 === 3 ? 0.9 : 0.55);
-      }
-
-      stepIndex++;
-    };
-
-    triggerStep();
-    const timer = setInterval(triggerStep, stepSec * 1000);
-    this.timers.push(timer);
+  toggle() {
+    if (this.isPlaying) {
+      this.pause();
+      return false;
+    }
+    this.startTrack(this.currentIndex);
+    return true;
   }
 
   buildRainLayer() {
@@ -420,7 +419,6 @@ class PondAudioEngine {
     src.start();
     this.activeNodes.push(src, hp, lp, gain);
 
-    // Gentle low water bed
     const subSrc = this.ctx.createBufferSource();
     subSrc.buffer = this.noiseBuffer;
     subSrc.loop = true;
@@ -435,7 +433,6 @@ class PondAudioEngine {
     subSrc.start();
     this.activeNodes.push(subSrc, subLp, subGain);
 
-    // Occasional droplet plinks on lilypads
     const dropTimer = setInterval(() => {
       if (!this.isPlaying || !this.ctx) return;
       if (Math.random() < 0.75) {
@@ -501,10 +498,10 @@ class PondAudioEngine {
   buildDeepMurkLayer() {
     const osc1 = this.ctx.createOscillator();
     osc1.type = 'sine';
-    osc1.frequency.value = 98; // G2 warm drone
+    osc1.frequency.value = 98;
     const osc2 = this.ctx.createOscillator();
     osc2.type = 'triangle';
-    osc2.frequency.value = 146.83; // D3
+    osc2.frequency.value = 146.83;
 
     const lp = this.ctx.createBiquadFilter();
     lp.type = 'lowpass';
@@ -574,46 +571,9 @@ class PondAudioEngine {
     }
   }
 
-  pause() {
-    this.isPlaying = false;
-    if (this.audioEl) {
-      this.audioEl.pause();
-    }
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    this.trackGain.gain.cancelScheduledValues(now);
-    this.trackGain.gain.setValueAtTime(this.trackGain.gain.value, now);
-    this.trackGain.gain.linearRampToValueAtTime(0.0, now + 0.35);
-    setTimeout(() => {
-      if (!this.isPlaying) {
-        this.clearTrackNodes();
-      }
-    }, 380);
-  }
-
-  toggle() {
-    if (this.isPlaying) {
-      this.pause();
-      return false;
-    }
-    if (this.customUrl && this.customTitle && this.audioEl) {
-      this.audioEl.play().catch(() => {});
-      this.isPlaying = true;
-      return true;
-    }
-    this.startTrack(this.currentTrackIndex);
-    return true;
-  }
-
-  // Interactive Pond SFX (only audible if context is running / user interacted)
   playBubblePop() {
-    if (!this.ctx) {
-      this.ensureContext();
-    }
+    this.ensureContext();
     if (!this.ctx) return;
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
@@ -631,13 +591,8 @@ class PondAudioEngine {
   }
 
   playSplash(intensity = 1.0) {
-    if (!this.ctx) {
-      this.ensureContext();
-    }
+    this.ensureContext();
     if (!this.ctx) return;
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
     const now = this.ctx.currentTime;
     const src = this.ctx.createBufferSource();
     src.buffer = this.noiseBuffer;
@@ -658,7 +613,6 @@ class PondAudioEngine {
     gain.connect(this.masterGain);
     src.start(now, Math.random() * 1.5, 0.45);
 
-    // Low water plop
     const osc = this.ctx.createOscillator();
     const plopGain = this.ctx.createGain();
     osc.type = 'sine';

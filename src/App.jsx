@@ -1,9 +1,12 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import PondCanvas from './pond/PondCanvas';
 import PondRadio from './components/PondRadio';
-import ArchiveModal from './components/ArchiveModal';
+import MusicModal from './components/MusicModal';
+import { DEFAULT_PLAYLISTS } from './audio/pondAudio';
 
-const NAV_ITEMS = ['home', 'shallows', 'sunk', 'specimens', 'the jar', 'about', 'contact'];
+const NAV_ITEMS = ['home', 'mashups', 'playlists', 'create', 'library', 'about', 'contact'];
+const STORAGE_PLAYLISTS_KEY = 'playlist_pond_playlists_v1';
+const STORAGE_LIKED_KEY = 'playlist_pond_liked_v1';
 
 export default function App() {
   const [activeNav, setActiveNav] = useState('home');
@@ -11,6 +14,49 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUiHovered, setIsUiHovered] = useState(false);
   const [isRainActive, setIsRainActive] = useState(false);
+  const [customTracks, setCustomTracks] = useState([]);
+
+  const [playlists, setPlaylists] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_PLAYLISTS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // Fallback to default playlists
+    }
+    return DEFAULT_PLAYLISTS;
+  });
+
+  const [likedIds, setLikedIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_LIKED_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Fallback
+    }
+    return ['ek-villain-mashup', 'arijit-singh-mashup'];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_PLAYLISTS_KEY, JSON.stringify(playlists));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [playlists]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_LIKED_KEY, JSON.stringify(likedIds));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [likedIds]);
 
   const handleTrackStateChange = useCallback(({ isPlaying, trackId }) => {
     setIsRainActive(isPlaying && trackId === 'light-rain');
@@ -22,14 +68,58 @@ export default function App() {
     setActiveNav(item);
   };
 
+  const handleCreatePlaylist = ({ name, vibe, trackIds }) => {
+    const created = {
+      id: `pl-${Date.now()}`,
+      name,
+      vibe,
+      trackIds,
+      builtin: false,
+    };
+    setPlaylists((prev) => [created, ...prev]);
+    return created;
+  };
+
+  const handleDeletePlaylist = (id) => {
+    setPlaylists((prev) => prev.filter((p) => p.id !== id));
+  };
+
+  const handleAddToPlaylist = (playlistId, trackId) => {
+    setPlaylists((prev) =>
+      prev.map((p) =>
+        p.id === playlistId && !p.trackIds.includes(trackId)
+          ? { ...p, trackIds: [...p.trackIds, trackId] }
+          : p
+      )
+    );
+  };
+
+  const handleRemoveFromPlaylist = (playlistId, trackId) => {
+    setPlaylists((prev) =>
+      prev.map((p) =>
+        p.id === playlistId
+          ? { ...p, trackIds: p.trackIds.filter((id) => id !== trackId) }
+          : p
+      )
+    );
+  };
+
+  const handleToggleLike = (trackId) => {
+    setLikedIds((prev) =>
+      prev.includes(trackId) ? prev.filter((id) => id !== trackId) : [...prev, trackId]
+    );
+  };
+
+  const handleUploadTracks = useCallback((added) => {
+    setCustomTracks((prev) => [...added, ...prev]);
+  }, []);
+
   const modalOpen = isSearchOpen || activeNav !== 'home';
 
   return (
     <main className={`murk-root ${!isUiHovered && !modalOpen ? 'pond-cursor-active' : ''}`}>
-      {/* Interactive WebGL + Surface Pond Layers */}
       <PondCanvas isRainActive={isRainActive} isUiHovered={isUiHovered || modalOpen} />
 
-      {/* Top Navigation */}
       <header
         className="murk-header interactive-ui"
         onMouseEnter={() => setIsUiHovered(true)}
@@ -41,7 +131,6 @@ export default function App() {
           onClick={() => handleNavClick('home')}
           aria-label="PLAYLIST home"
         >
-          {/* Small circular pond/frog emblem */}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="9.2" stroke="rgba(239,243,236,0.72)" strokeWidth="1.2" />
             <path
@@ -75,7 +164,7 @@ export default function App() {
           <button
             type="button"
             className="murk-icon-btn"
-            aria-label="Search archive"
+            aria-label="Search mashups and playlists"
             onClick={() => {
               setIsMenuOpen(false);
               setIsSearchOpen((v) => !v);
@@ -90,7 +179,7 @@ export default function App() {
           <button
             type="button"
             className="murk-icon-btn"
-            aria-label="Open pond menu"
+            aria-label="Open music menu"
             onClick={() => setIsMenuOpen((v) => !v)}
           >
             <svg width="15" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.35">
@@ -102,7 +191,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Quick Menu Dropdown */}
       {isMenuOpen && (
         <div
           className="interactive-ui"
@@ -147,28 +235,31 @@ export default function App() {
         </div>
       )}
 
-      {/* Pond Radio Floating Glass Player */}
-      <PondRadio onHoverChange={setIsUiHovered} onTrackStateChange={handleTrackStateChange} />
+      <PondRadio
+        onHoverChange={setIsUiHovered}
+        onTrackStateChange={handleTrackStateChange}
+        onUploadTracks={handleUploadTracks}
+      />
 
-      {/* Bottom-Left Editorial Headline */}
       <section className="murk-hero-copy" aria-label="Introduction">
         <h1 className="murk-hero-title">
           the shallow
           <br />
           end
         </h1>
-        <p className="murk-hero-subtitle">A small archive of things that dive, float and wiggle.</p>
+        <p className="murk-hero-subtitle">A small archive of mashups, playlists and midnight rain.</p>
       </section>
 
-      {/* Bottom-Right Interaction Hint */}
       <div className="murk-hint" aria-label="Pond interaction hints">
         Del / Backspace — pop the bubbles &nbsp;·&nbsp; Double-click — make the fish leap
       </div>
 
-      {/* Subpage / Search Archive Modal */}
-      <ArchiveModal
+      <MusicModal
         activeSection={activeNav}
         isSearchOpen={isSearchOpen}
+        playlists={playlists}
+        likedIds={likedIds}
+        customTracks={customTracks}
         onClose={() => {
           setIsSearchOpen(false);
           setActiveNav('home');
@@ -179,6 +270,12 @@ export default function App() {
           setActiveNav(sec);
         }}
         onHoverChange={setIsUiHovered}
+        onCreatePlaylist={handleCreatePlaylist}
+        onDeletePlaylist={handleDeletePlaylist}
+        onAddToPlaylist={handleAddToPlaylist}
+        onRemoveFromPlaylist={handleRemoveFromPlaylist}
+        onToggleLike={handleToggleLike}
+        onUploadTracks={handleUploadTracks}
       />
     </main>
   );
