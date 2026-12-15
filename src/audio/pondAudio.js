@@ -1,76 +1,8 @@
-// Audio engine for PLAYLIST: streams real Bollywood Mashups, custom local MP3s,
+// Audio engine for PLAYLIST: streams 120+ Bollywood songs & mashups, custom local MP3s,
 // playlist queues, and procedural Web Audio nature soundscapes + pond SFX.
+import { BOLLYWOOD_MASHUPS } from './bollywoodCatalog';
 
-const BASE_ARCHIVE =
-  'https://archive.org/download/best-bollywood-love-mashup-2026-hindi-romantic-songs-soulful-love-songs-bollywoo_202608';
-
-export const BOLLYWOOD_MASHUPS = [
-  {
-    id: 'ek-villain-mashup',
-    title: 'Ek Villain Mashup',
-    subtitle: 'DJ Shadow · Bollywood Mix',
-    mood: 'Romantic',
-    src:
-      (typeof window !== 'undefined' && window.__MURK_BOLLYWOOD_AUDIO__) ||
-      '/audio/bollywood-mashup.mp3',
-  },
-  {
-    id: 'arijit-singh-mashup',
-    title: 'Arijit Singh Mashup',
-    subtitle: 'Robby Rai · Acoustic & Soul',
-    mood: 'Arijit',
-    src: 'https://archive.org/download/HasiBanGayeMashupNehaKakkarMyMp3Song.Com/Arijit%20Singh%20Mashup%20(2014)%20-%20Robby%20Rai%20[DJMaza.Info].mp3',
-  },
-  {
-    id: 'hasi-ban-gaye-mashup',
-    title: 'Hasi Ban Gaye Mashup',
-    subtitle: 'Neha Kakkar · Rainy Vibes',
-    mood: 'Monsoon',
-    src: 'https://archive.org/download/HasiBanGayeMashupNehaKakkarMyMp3Song.Com/Hasi_Ban_Gaye_Mashup_-_Neha_Kakkar(MyMp3Song.Com).mp3',
-  },
-  {
-    id: 'kk-emraan-lofi',
-    title: 'KK × Emraan Hashmi Mashup',
-    subtitle: 'Non-Stop Lofi Jukebox',
-    mood: 'Lofi',
-    src: `${BASE_ARCHIVE}/K.K_X_Emraan_Hashmi_Mashup__Non-Stop_Jukebox__Part_-_2___Lo-fi_2307___Best_of_KK_Mashup__%23kkforever(256k).mp3`,
-  },
-  {
-    id: 'journey-of-love',
-    title: 'Journey Of Love Mashup',
-    subtitle: 'Arijit Singh · Tum Ho × Bairan',
-    mood: 'Lofi',
-    src: `${BASE_ARCHIVE}/Journey_Of_Love_Mashup___R-Fi_Muzik___Arijit_Singh___Latest_Romantic_Songs___Tum_Ho_X_Bairan(256k).mp3`,
-  },
-  {
-    id: 'atif-aslam-hits',
-    title: 'Atif Aslam Romantic Mashup',
-    subtitle: 'Evergreen Hindi Love Mix',
-    mood: 'Acoustic',
-    src: `${BASE_ARCHIVE}/Best_of_Atif_Aslam_Romantic_Hits_-_Jukebox___Evergreen_Songs_Of_Atif_Aslam___Hindi_Love_Songs(256k).mp3`,
-  },
-  {
-    id: 'pyaar-ke-sur',
-    title: 'Bollywood Love Mashup',
-    subtitle: 'Pyaar Ke Sur · Soulful Mix',
-    mood: 'Romantic',
-    src: `${BASE_ARCHIVE}/Best%20Bollywood%20Love%20Mashup%202026%20%E2%9D%A4%EF%B8%8F%20Hindi%20Romantic%20Songs%20%20Soulful%20Love%20Songs%20%20Bollywood%20Mashup%20-%20Pyaar%20Ke%20Sur.mp3`,
-  },
-  {
-    id: 'arijit-mind-relaxing',
-    title: 'Midnight Arijit Lofi',
-    subtitle: 'Soft Rain & Late Night Chill',
-    mood: 'Lofi',
-    src: `${BASE_ARCHIVE}/Mind_relaxing_lofi_song_Arijit_Singh___Soft_songs___Arijit_Singh_songs___best_lofi_song(256k).mp3`,
-  },
-  {
-    id: 'bollywood-hits-mix',
-    title: 'Bollywood Hits Mix',
-    subtitle: 'Non-stop Mashup Collection',
-    mood: 'Party',
-    src: 'https://archive.org/download/mashup-hits_202202/Mashup%20Hits.mp3',
-  },
-];
+export { BOLLYWOOD_MASHUPS };
 
 export const AMBIENT_TRACKS = [
   {
@@ -106,20 +38,34 @@ export const DEFAULT_PLAYLISTS = [
     id: 'monsoon-mashups',
     name: 'Monsoon Mashups',
     vibe: 'Rainy Romantic',
-    trackIds: ['ek-villain-mashup', 'hasi-ban-gaye-mashup', 'arijit-singh-mashup', 'light-rain'],
+    trackIds: [
+      'ek-villain-mashup',
+      'hasi-ban-gaye-mashup',
+      'arijit-singh-mashup',
+      'aashiqui-2-mashup-dj-kiran-kamath',
+      'love-mashup-2016-dj-kiran-kamath',
+      'light-rain',
+    ],
     builtin: true,
   },
   {
     id: 'late-night-lofi',
     name: 'Midnight Bollywood Lofi',
     vibe: 'Chill & Nostalgic',
-    trackIds: ['kk-emraan-lofi', 'journey-of-love', 'arijit-mind-relaxing', 'atif-aslam-hits'],
+    trackIds: [
+      'kk-emraan-lofi',
+      'journey-of-love',
+      'arijit-mind-relaxing',
+      'atif-aslam-hits',
+      'bhediya-2022-apna-bana-le',
+      'atrangi-re-2021-rait-zara-si',
+    ],
     builtin: true,
   },
   {
     id: 'all-mashups',
-    name: 'All Bollywood Mashups',
-    vibe: 'Full Rotation',
+    name: 'All Bollywood Songs & Mashups',
+    vibe: '124 Tracks Rotation',
     trackIds: BOLLYWOOD_MASHUPS.map((t) => t.id),
     builtin: true,
   },

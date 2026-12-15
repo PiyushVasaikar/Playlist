@@ -17,7 +17,7 @@ An interactive jade-pond Bollywood music & mashup web experience built with Reac
 
 ## Features
 
-- **9 Real Bollywood Mashups** (`src/audio/pondAudio.js`): Stream *Ek Villain Mashup*, *Arijit Singh Mashup*, *Hasi Ban Gaye Mashup*, *KK × Emraan Hashmi Lofi*, *Journey Of Love Mashup*, *Atif Aslam Romantic Mashup*, *Bollywood Love Mashup*, *Midnight Arijit Lofi*, and *Bollywood Hits Mix*, filterable by mood (`Romantic`, `Lofi`, `Arijit`, `Monsoon`, `Acoustic`, `Party`).
+- **124 Bollywood Songs & Mashups** (`src/audio/bollywoodCatalog.js`, `src/audio/pondAudio.js`): Stream *Ek Villain Mashup*, *Arijit Singh Mashup*, *Aashiqui 2 Mashup*, *Hasi Ban Gaye Mashup*, *KK × Emraan Hashmi Lofi*, *Atif Aslam Romantic Mashup*, *Apna Bana Le*, *Rait Zara Si*, *Jehda Nasha*, and 115+ more Bollywood hits & mashups, filterable by mood (`Mashup`, `Romantic`, `Lofi`, `Arijit`, `Acoustic`, `Party`) and instant text search.
 - **Create & Manage Custom Playlists** (`src/components/MusicModal.jsx`, `src/App.jsx`): Build custom playlists under **`create`**, pick a vibe/mood, check tracks to include, save locally in `localStorage`, add/remove tracks with `+`, and queue entire playlists into **Pond radio**.
 - **My Library & Local MP3 Upload** (`library`): Like mashups (`♥`), upload your own `.mp3` / `.m4a` / `.wav` songs (`♫`), or switch to ambient pond soundscapes (`Light rain`, `Morning frogs`, `Reed wind`, `Deep murk`).
 - **WebGL Shallow-Water Physics & Caustics** (`src/pond/webglWater.js`): 2D wave-equation ripple heightfield with slow-motion propagation, sunlight specular flashing, chromatic refraction, and drifting cellular caustics.

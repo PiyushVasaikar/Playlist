@@ -6,7 +6,7 @@ import {
   pondAudio,
 } from '../audio/pondAudio';
 
-const MOODS = ['All', 'Romantic', 'Lofi', 'Arijit', 'Monsoon', 'Acoustic', 'Party'];
+const MOODS = ['All', 'Mashup', 'Romantic', 'Lofi', 'Arijit', 'Acoustic', 'Party'];
 const VIBES = ['Rainy Romantic', 'Midnight Lofi', 'Long Drive', 'Party Mix', 'Acoustic Chill'];
 
 export default function MusicModal({
@@ -26,6 +26,7 @@ export default function MusicModal({
   onUploadTracks,
 }) {
   const [query, setQuery] = useState('');
+  const [mashupFilterText, setMashupFilterText] = useState('');
   const [moodFilter, setMoodFilter] = useState('All');
   const [audioState, setAudioState] = useState(() => pondAudio.getState());
   const [expandedPlaylistId, setExpandedPlaylistId] = useState(null);
@@ -184,11 +185,19 @@ export default function MusicModal({
     );
   }
 
-  // Filter mashups by mood
-  const visibleMashups =
+  // Filter mashups & Bollywood songs by mood + quick text search
+  const moodFiltered =
     moodFilter === 'All'
       ? BOLLYWOOD_MASHUPS
       : BOLLYWOOD_MASHUPS.filter((t) => t.mood === moodFilter);
+  const mf = mashupFilterText.trim().toLowerCase();
+  const visibleMashups = mf
+    ? moodFiltered.filter(
+        (t) =>
+          t.title.toLowerCase().includes(mf) ||
+          (t.subtitle || '').toLowerCase().includes(mf)
+      )
+    : moodFiltered;
 
   const likedTracks = allTracks.filter((t) => likedIds.includes(t.id));
 
@@ -222,6 +231,13 @@ export default function MusicModal({
         {/* 1. BOLLYWOOD MASHUPS */}
         {activeSection === 'mashups' && (
           <>
+            <input
+              type="text"
+              className="murk-search-input"
+              placeholder={`Filter ${BOLLYWOOD_MASHUPS.length} Bollywood songs & mashups (e.g. Arijit, KK, Aashiqui, Apna Bana Le)...`}
+              value={mashupFilterText}
+              onChange={(e) => setMashupFilterText(e.target.value)}
+            />
             <div className="music-pill-bar">
               {MOODS.map((m) => (
                 <button
@@ -237,13 +253,13 @@ export default function MusicModal({
                 type="button"
                 className="music-primary-btn"
                 style={{ marginLeft: 'auto' }}
-                onClick={() => pondAudio.setQueue(visibleMashups, 0, `${moodFilter} Mashups`, true)}
+                onClick={() => pondAudio.setQueue(visibleMashups, 0, `${moodFilter} Mix`, true)}
               >
                 ▶ Play All ({visibleMashups.length})
               </button>
             </div>
             <div className="music-track-list">
-              {visibleMashups.map((t) => renderTrackRow(t, visibleMashups, `${moodFilter} Mashups`))}
+              {visibleMashups.map((t) => renderTrackRow(t, visibleMashups, `${moodFilter} Mix`))}
             </div>
           </>
         )}
