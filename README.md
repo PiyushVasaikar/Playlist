@@ -1,4 +1,4 @@
-# murk — the shallow end
+# PLAYLIST — the shallow end
 
 Interactive jade pond web experience featuring WebGL shallow-water ripples & sunlit caustic refraction, 5 articulated 3D koi fish, a segmented pink earthworm cursor, floating lilypads & lotus blossoms, rafting bubbles, and **Pond radio** with Bollywood Mashup playback.
 

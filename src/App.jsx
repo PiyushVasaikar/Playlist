@@ -39,7 +39,7 @@ export default function App() {
           type="button"
           className="murk-brand"
           onClick={() => handleNavClick('home')}
-          aria-label="Murk home"
+          aria-label="PLAYLIST home"
         >
           {/* Small circular pond/frog emblem */}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -51,7 +51,7 @@ export default function App() {
             <circle cx="10.2" cy="11.2" r="1" fill="#173227" />
             <circle cx="13.8" cy="11.4" r="1" fill="#173227" />
           </svg>
-          <span className="murk-brand-word">murk</span>
+          <span className="murk-brand-word">PLAYLIST</span>
         </button>
 
         <nav className="murk-nav" aria-label="Primary navigation">

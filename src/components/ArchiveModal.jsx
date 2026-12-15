@@ -39,7 +39,7 @@ const ARCHIVE_DATA = {
   },
   about: {
     title: 'about',
-    subtitle: 'Notes on murk & the shallow end.',
+    subtitle: 'Notes on PLAYLIST & the shallow end.',
     items: [
       { tag: 'Archive', name: 'Quiet Ecology', desc: 'A living pond study built with WebGL shallow-water ripples, articulated spine physics, and procedural Web Audio.' },
       { tag: 'Controls', name: 'Playful Interactions', desc: 'Guide the fish with your worm cursor, double-click to make it leap, and press Del or Backspace to pop bubbles.' },
@@ -49,7 +49,7 @@ const ARCHIVE_DATA = {
     title: 'contact',
     subtitle: 'Send a bottle note down the stream.',
     items: [
-      { tag: 'Post', name: 'hello@murk.pond', desc: 'Field notes, frog sightings, and submerged curiosities welcome.' },
+      { tag: 'Post', name: 'hello@playlist.pond', desc: 'Field notes, frog sightings, and submerged curiosities welcome.' },
       { tag: 'Coordinates', name: '51.48° N · Reed Hollow', desc: 'Open daily from dawn mist until the last ripple settles.' },
     ],
   },

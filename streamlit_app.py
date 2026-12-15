@@ -5,7 +5,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="murk — the shallow end",
+    page_title="PLAYLIST — the shallow end",
     page_icon="🐟",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -58,7 +58,7 @@ st.markdown(
 
 
 @st.cache_data(show_spinner=False)
-def load_inlined_app() -> str:
+def load_inlined_app(cache_key: float) -> str:
     dist_dir = Path(__file__).parent / "dist"
     index_path = dist_dir / "index.html"
     if not index_path.exists():
@@ -111,4 +111,6 @@ def load_inlined_app() -> str:
     return html
 
 
-components.html(load_inlined_app(), height=900, scrolling=False)
+_dist_index = Path(__file__).parent / "dist" / "index.html"
+_cache_key = _dist_index.stat().st_mtime if _dist_index.exists() else 0.0
+components.html(load_inlined_app(_cache_key), height=900, scrolling=False)

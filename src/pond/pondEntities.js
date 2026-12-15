@@ -178,9 +178,16 @@ export function buildMurkMask(width, height) {
   canvas.height = Math.max(1, height);
   const ctx = canvas.getContext('2d');
 
-  const fontSize = clamp(width * 0.215, 110, 340);
+  const label = 'PLAYLIST';
+  let fontSize = clamp(width * 0.125, 48, 210);
   ctx.font = `400 ${fontSize}px "Playfair Display", "Cormorant Garamond", Georgia, serif`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '-0.03em';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '-0.02em';
+  const measured = ctx.measureText(label).width;
+  const maxAllowed = width * 0.52;
+  if (measured > maxAllowed && measured > 0) {
+    fontSize = fontSize * (maxAllowed / measured);
+    ctx.font = `400 ${fontSize}px "Playfair Display", "Cormorant Garamond", Georgia, serif`;
+  }
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -188,7 +195,7 @@ export function buildMurkMask(width, height) {
   const cy = height * 0.49;
 
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('murk', cx, cy);
+  ctx.fillText(label, cx, cy);
 
   // Downsample into collision grid (cell = 4px) for fast bubble/duckweed rafting
   const cell = 4;
@@ -261,7 +268,7 @@ export function drawMurkType(ctx, mask, time) {
   ctx.save();
   const floatY = Math.sin(time * 0.85) * 1.4;
   ctx.font = `400 ${mask.fontSize}px "Playfair Display", "Cormorant Garamond", Georgia, serif`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '-0.03em';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '-0.02em';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -270,13 +277,13 @@ export function drawMurkType(ctx, mask, time) {
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 6;
   ctx.fillStyle = 'rgba(241, 244, 238, 0.94)';
-  ctx.fillText('murk', mask.cx, mask.cy + floatY);
+  ctx.fillText('PLAYLIST', mask.cx, mask.cy + floatY);
 
   // Subtle top crisp edge highlight
   ctx.shadowColor = 'transparent';
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
   ctx.lineWidth = 1;
-  ctx.strokeText('murk', mask.cx, mask.cy + floatY);
+  ctx.strokeText('PLAYLIST', mask.cx, mask.cy + floatY);
   ctx.restore();
 }
 
