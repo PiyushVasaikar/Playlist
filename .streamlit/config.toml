@@ -1,5 +1,6 @@
 [server]
 headless = true
+enableWebsocketCompression = true
 
 [theme]
 base = "dark"

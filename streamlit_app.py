@@ -1,4 +1,3 @@
-import base64
 from pathlib import Path
 import re
 import streamlit as st
@@ -84,14 +83,11 @@ def load_inlined_app(cache_key: float) -> str:
         html,
     )
 
-    # Inline local Bollywood Mashup MP3 as a data URI for iframe playback
-    mp3_file = dist_dir / "audio" / "bollywood-mashup.mp3"
-    audio_bootstrap = ""
-    if mp3_file.exists():
-        b64 = base64.b64encode(mp3_file.read_bytes()).decode("ascii")
-        audio_bootstrap = (
-            f"<script>window.__MURK_BOLLYWOOD_AUDIO__='data:audio/mpeg;base64,{b64}';</script>"
-        )
+    # Stream Ek Villain Mashup on demand instead of inlining 4.2 MB Base64 into initial page load
+    audio_bootstrap = (
+        "<script>window.__MURK_BOLLYWOOD_AUDIO__="
+        "'https://archive.org/download/E.V.M/Ek-Villain-Mashup-By-Dj-Shadow-Ek-Villain-128k.mp3';</script>"
+    )
 
     # Inline module script assets (escape closing script tags safely)
     def replace_js(match: re.Match) -> str:
