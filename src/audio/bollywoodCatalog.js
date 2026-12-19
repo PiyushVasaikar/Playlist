@@ -563,6 +563,13 @@ export const BOLLYWOOD_MASHUPS = [
     src: "https://archive.org/download/04Aashiqui2MashupDJKiranKamath/Janam%20Janam%28MarathiClub.com%29.mp3",
   },
   {
+    id: "bolly-ajab-si",
+    title: "Aankhon Mein Teri (Ajab Si)",
+    subtitle: "KK & Vishal Dadlani · Om Shanti Om",
+    mood: "OG Hits",
+    src: "https://archive.org/download/best-of-2007-bollywood-songs/Om%20Shanti%20Om%20%282007%29%20-%2001%20-%20Ajab%20Si.mp3",
+  },
+  {
     id: "bolly-toh-phir-aao",
     title: "Toh Phir Aao",
     subtitle: "Mustafa Zahid \u00b7 Awarapan OG",
