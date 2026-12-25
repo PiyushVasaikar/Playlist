@@ -59,13 +59,6 @@ export const BOLLYWOOD_MASHUPS = [
     src: "https://archive.org/download/mashup-hits_202202/Mashup%20Hits.mp3",
   },
   {
-    id: "bolly-bollywood-party-mixtape",
-    title: "Bollywood Party Mixtape",
-    subtitle: "World Of Music \u00b7 Non-Stop",
-    mood: "Mashup",
-    src: "https://archive.org/download/vpyk4rzcfw3kop8wjgumcht6uh8qtpokz9au9d8w/navovg2ie9xexna-listen.mp3vpyk4rzcfw3kop8wjgumcht6uh8qtpokz9au9d8w.mp3",
-  },
-  {
     id: "bolly-kesariya-dance-mix",
     title: "Kesariya (Dance Mix)",
     subtitle: "Brahmastra \u00b7 DJ Remix",

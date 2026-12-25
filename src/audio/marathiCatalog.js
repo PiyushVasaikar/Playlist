@@ -218,13 +218,6 @@ export const MARATHI_TRACKS = [
     src: "https://archive.org/download/antari-vajati-sang-na-re-mana-zenda-romantic-marathi-songs-pushkar-shroti-santosh-juvekar-128k/Antari_Vajati__Sang_Na_Re_Mana__-_Zenda___Romantic_Marathi_Songs___Pushkar_Shroti%2C_Santosh_Juvekar%28128k%29.mp3",
   },
   {
-    id: "mr-zingaat-dj-mix",
-    title: "Zingaat (DJ Mix)",
-    subtitle: "Ajay-Atul \u00b7 DJ Vispi Mix",
-    mood: "Marathi Hits",
-    src: "https://archive.org/download/dqirc7f859cjzscv9df76hyrty0tdzqnktsj4dad/x858ci6rhfoziwt-listen.mp3",
-  },
-  {
     id: "mr-phulale-re-kshan-majhe-lo-fi",
     title: "Phulale Re Kshan Majhe (Lo-Fi)",
     subtitle: "Asha Bhosle \u00b7 Omkar Remix",
