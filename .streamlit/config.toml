@@ -1,6 +1,7 @@
 [server]
 headless = true
 enableWebsocketCompression = true
+port = 8588
 
 [theme]
 base = "dark"

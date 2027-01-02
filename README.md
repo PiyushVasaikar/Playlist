@@ -43,7 +43,7 @@ An interactive jade-pond Bollywood music & mashup web experience built with Reac
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`.
+Open `http://localhost:5188`.
 
 ### Option 2: Streamlit
 ```bash
@@ -52,7 +52,7 @@ npm run build
 pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
-Open `http://localhost:8501`.
+Open `http://localhost:8588`.
 
 ## Deploy to Streamlit Community Cloud
 
